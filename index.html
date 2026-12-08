@@ -108,22 +108,23 @@ html[lang=hy] .h2 em,html[lang=hy] .hero h1 em{font-style:normal}
 .arrows{display:flex;gap:10px}
 .arrows button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(205,168,104,.5);background:none;color:var(--gold2);cursor:pointer;display:grid;place-items:center;transition:.3s}
 .arrows button:hover{background:var(--gold);color:var(--choc)}
-.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--m) 10px max(var(--m),calc((100vw - var(--w))/2 + var(--m)));scroll-padding-left:max(var(--m),calc((100vw - var(--w))/2 + var(--m)));scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.hall{flex:0 0 min(400px,80vw);scroll-snap-align:start;border-radius:var(--r);overflow:hidden;background:var(--choc2);transition:transform .5s var(--ease)}
-.hall:hover{transform:translateY(-6px)}
-.hall .im{position:relative;aspect-ratio:4/3.4;overflow:hidden}
-.hall .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.hall:hover .im img{transform:scale(1.07)}
-.hall .im::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(33,16,15,.85),transparent 55%)}
-.hall .gl{position:absolute;left:22px;bottom:14px;z-index:2;font:500 46px/1 'Noto Serif Armenian',serif;color:var(--gold2)}
-.hall .tx{padding:22px 24px 26px}
-.hall h3{font-size:28px;line-height:1.1}
-.hall .t{color:var(--gold2);font-style:italic;font-family:'Cormorant Garamond','Noto Serif Armenian',serif;font-size:20px;margin-top:4px}
-html[lang=hy] .hall .t{font-style:normal;font-size:17px}
-.hall .meta{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:14px;color:var(--lmute);gap:10px}
-.hall .meta a{width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--choc);display:grid;place-items:center;transition:.3s;flex:none}
-.hall .meta a:hover{transform:rotate(-45deg)}
+.hg{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,80px);align-items:stretch}
+.hph{position:relative;border-radius:var(--r);overflow:hidden;min-height:560px;background:var(--choc2)}
+.hph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s;filter:sepia(.18) saturate(1.1) brightness(.9)}
+.hph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(33,16,15,.8),transparent 45%)}
+.hph .gl{position:absolute;left:30px;bottom:20px;z-index:2;font:500 clamp(64px,7vw,110px)/1 'Noto Serif Armenian',serif;color:var(--gold2)}
+.hlist{list-style:none;border-top:1px solid rgba(226,197,144,.22)}
+.hrow{display:grid;grid-template-columns:44px 110px 1fr 46px;align-items:center;gap:16px;padding:20px 8px;border-bottom:1px solid rgba(226,197,144,.22);cursor:pointer;transition:background .3s,padding .3s}
+.hrow .no{font-size:13px;color:var(--gold);letter-spacing:.1em}
+.hrow .hy{font:500 30px/1 'Noto Serif Armenian',serif;color:rgba(247,238,227,.45);transition:color .3s}
+.hrow .nm b{display:block;font-size:28px;line-height:1.1;color:var(--light)}
+.hrow .nm em{display:block;font:italic 18px 'Cormorant Garamond','Noto Serif Armenian',serif;color:var(--gold2);margin-top:2px}
+html[lang=hy] .hrow .nm em{font-style:normal;font-size:16px}
+.hrow a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(226,197,144,.5);color:var(--gold2);display:grid;place-items:center;transition:.3s}
+.hrow.on{background:rgba(255,255,255,.04);padding-left:18px}
+.hrow.on .hy{color:var(--gold2)}
+.hrow.on a,.hrow a:hover{background:var(--gold);color:var(--choc);border-color:var(--gold)}
+@media(max-width:900px){.hg{grid-template-columns:1fr}.hph{min-height:300px}.hrow{grid-template-columns:30px 70px 1fr 44px;gap:10px;padding:16px 4px}.hrow .hy{font-size:22px}.hrow .nm b{font-size:22px}.hrow .nm em{font-size:16px}.hrow.on{padding-left:10px}}
 .menu .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:48px}
 .dishes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .dish{border-radius:var(--r);overflow:hidden;background:var(--choc);color:var(--light);transition:transform .5s var(--ease)}
@@ -277,9 +278,11 @@ footer .bot{display:flex;justify-content:space-between;margin-top:56px;padding-t
 <section class="halls dark pad" id="halls">
   <div class="in top">
     <div><div class="ey rv" data-i="hl_ey"></div><h2 class="h2 serif rv d1" data-h="hl_h"></h2><p class="lead rv d2" data-i="hl_p"></p></div>
-    <div class="arrows rv"><button aria-label="Назад" id="prev"><svg width="20" height="20" style="transform:scaleX(-1)"><use href="#arr"/></svg></button><button aria-label="Вперёд" id="next"><svg width="20" height="20"><use href="#arr"/></svg></button></div>
   </div>
-  <div class="rail" id="rail"></div>
+  <div class="in hg">
+    <div class="hph rv"><img id="hImg" src="img/4.jpg" alt=""><span class="gl" id="hGl">Հաց</span></div>
+    <ol class="hlist" id="rail"></ol>
+  </div>
 </section>
 
 <section class="menu pad" id="menu"><div class="in">
@@ -395,6 +398,7 @@ const H=[
 ["Արև","Arev","Арев",{ru:"За мирное небо",hy:"Խաղաղ երկնքի կենացը",en:"To peaceful skies"},"img/4.jpg"],
 ["Երգ","Erg","Эрг",{ru:"За песню и радость",hy:"Երգի և ուրախության կենացը",en:"To song and joy"},"img/5.jpg"],
 ["Կյանք","Kyank","Кянк",{ru:"За жизнь",hy:"Կյանքի կենացը",en:"To life"},"img/4.jpg"]];
+let hSel=0;
 const DI=[["img/1.jpg","35% 72%"],["img/1.jpg","20% 18%"],["img/3.jpg","75% 62%"],["img/3.jpg","18% 28%"]];
 const OI=['<path d="M3 21h18M5 21V8h14v13M9 8V4h6v4"/>','<path d="M12 3v4M8 21h8M6 11h12v4a6 6 0 01-12 0z"/>','<path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/>','<path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6"/>','<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>','<path d="M8 3v7a4 4 0 008 0V3M12 14v7M8 21h8"/>'];
 let L='ru';const $=s=>document.querySelector(s);const nm=(h,l)=>l=='ru'?h[2]:h[1];
@@ -413,7 +417,8 @@ function render(l){
   const occ=t.occ.map((x,i)=>`<option value="${i}">${x}</option>`).join(''),halls=`<option value="">${t.anyHall}</option>`+H.map((h,i)=>`<option value="${i}">${h[0]} · ${nm(h,l)}</option>`).join('');
   ['#bOcc','#fOcc'].forEach(s=>{const v=$(s).value;$(s).innerHTML=occ;if(v)$(s).value=v});
   ['#bHall','#fHall'].forEach(s=>{const v=$(s).value;$(s).innerHTML=halls;if(v)$(s).value=v});
-  $('#rail').innerHTML=H.map((h,i)=>`<article class="hall"><div class="im"><img class="warm" src="${h[4]}" alt="${nm(h,l)}" loading="lazy"><span class="gl">${h[0]}</span></div><div class="tx"><h3 class="serif">${nm(h,l)}</h3><div class="t">${h[3][l]}</div><div class="meta"><span>${t.cap}</span><a href="#contact" data-pick="${i}" aria-label="${t.book}"><svg width="18" height="18"><use href="#arr"/></svg></a></div></div></article>`).join('');
+  $('#rail').innerHTML=H.map((h,i)=>`<li class="hrow${i==hSel?' on':''}" data-i="${i}"><span class="no">0${i+1}</span><span class="hy">${h[0]}</span><span class="nm"><b class="serif">${nm(h,l)}</b><em>${h[3][l]}</em></span><a href="#contact" data-pick="${i}" aria-label="${t.book}"><svg width="18" height="18"><use href="#arr"/></svg></a></li>`).join('');
+  document.querySelectorAll('.hrow').forEach(r=>{const go=()=>selHall(+r.dataset.i);r.onmouseenter=go;r.onclick=go});
   document.querySelectorAll('[data-pick]').forEach(a=>a.onclick=()=>{$('#fHall').value=a.dataset.pick;upd()});
   $('#dishes').innerHTML=t.dishes.map((d,i)=>`<article class="dish rv d${i%4}"><div class="im"><img class="warm" src="${DI[i][0]}" style="object-position:${DI[i][1]};transform-origin:${DI[i][1]}" alt="${d[1]}" loading="lazy"></div><div class="tx"><small>${d[0]}</small><h3 class="serif">${d[1]}</h3><p>${d[2]}</p></div></article>`).join('');
   $('#chips').innerHTML=t.occ.map((o,i)=>`<span class="chip"><svg class="ic" viewBox="0 0 24 24">${OI[i]}</svg>${o}</span>`).join('');
@@ -429,7 +434,7 @@ function upd(){const t=T[L],n=$('#fName').value.trim(),o=t.occ[$('#fOcc').value|
 function wa(txt){/* TODO: номер заведения: https://wa.me/374XXXXXXXX?text= */open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}
 $('#form').onsubmit=e=>{e.preventDefault();wa(`${T[L].msg}: ${$('#pv1').textContent}. ${$('#pv2').textContent}. ${$('#pv3').textContent}`)};
 $('#bar').onsubmit=e=>{e.preventDefault();const t=T[L],h=$('#bHall').value;wa(`${t.msg}: ${t.occ[$('#bOcc').value||0]}. ${fmt($('#bDate').value)||t.pvNo}. ${$('#bGuests').value?$('#bGuests').value+' '+t.guests:''} ${h!==''?'· '+nm(H[h],L):''}`)};
-$('#prev').onclick=()=>$('#rail').scrollBy({left:-380,behavior:'smooth'});$('#next').onclick=()=>$('#rail').scrollBy({left:380,behavior:'smooth'});
+function selHall(i){if(i===hSel)return;hSel=i;document.querySelectorAll('.hrow').forEach((r,k)=>r.classList.toggle('on',k==i));const im=$('#hImg');$('#hGl').textContent=H[i][0];if(im.getAttribute('src')!==H[i][4]){im.style.opacity=0;setTimeout(()=>{im.src=H[i][4];im.onload=()=>im.style.opacity=1},250)}}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>render(b.dataset.l));
 addEventListener('scroll',()=>$('#hd').classList.toggle('s',scrollY>30),{passive:true});
 let st;try{st=localStorage.hyurLang}catch(e){}render(st||'ru');
