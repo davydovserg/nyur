@@ -4,454 +4,433 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hyur — банкетные залы в Ереване</title>
-<meta name="description" content="Hyur — шесть банкетных залов в Ереване: корпоративы, юбилеи, дни рождения. Армянский стол и мангал.">
+<meta name="description" content="Hyur — шесть банкетных залов в Ереване: корпоративы, юбилеи, дни рождения. Армянская кухня и мангал.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300..700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Armenian:wght@300..700&family=Noto+Serif+Armenian:wght@300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&family=Noto+Serif+Armenian:wght@400;500;600&family=Noto+Sans+Armenian:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FAF5EE;--surface:#F0E4D4;--ink:#2A0E12;--muted:#6E4540;--accent:#7A1424;--accent-ink:#FBF3EA;--gold:#B08A4A;
-  --field:#FFFDF9;--field-2:#F3E8DA;
-  --f1:#F5EADC;--f2:#EBD9C4;--f3:#DCC09F;--f4:#C4A06D;--f5:#7A1424;--f6:#FFFDF9;
-  --step-small:clamp(.8125rem,.79rem + .1vw,.875rem);
-  --step-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
-  --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
-  --step-head:clamp(2.5rem,1.2rem + 5vw,5.5rem);
-  --m:clamp(16px,3vw,40px);
-  --ease:cubic-bezier(.2,.7,.2,1);
+  --choc:#21100F;--choc2:#2E1716;--wine:#5C1726;--wine2:#7A2232;
+  --gold:#CDA868;--gold2:#E2C590;--cream:#F7F0E6;--cream2:#EFE4D4;
+  --ink:#2A1614;--mute:#7A615A;--light:#F7EEE3;--lmute:rgba(247,238,227,.72);
+  --r:22px;--ease:cubic-bezier(.2,.7,.2,1);
+  --m:clamp(18px,4vw,64px);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:Archivo,'Noto Sans Armenian',sans-serif;font-size:var(--step-body);line-height:1.5;overflow-x:hidden}
-a{color:inherit}
+body{font:400 16px/1.6 Manrope,'Noto Sans Armenian',sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden}
+html[lang=hy] body{font-family:'Noto Sans Armenian',Manrope,sans-serif}
+a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.disp{font-family:'Cormorant Garamond','Noto Serif Armenian',serif;font-weight:500;line-height:.92;letter-spacing:-.02em}
-html[lang=hy] .disp{font-family:'Noto Serif Armenian','Cormorant Garamond',serif;font-weight:400;letter-spacing:-.01em;line-height:1.05}
-.wrap{padding-left:var(--m);padding-right:var(--m)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-
-/* кнопки: мягкие, круглые */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 30px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:500 var(--step-body)/1 Archivo,'Noto Sans Armenian',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .3s var(--ease),background .3s}
-.btn::after{content:"";width:30px;height:30px;border-radius:50%;background:var(--accent-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6' fill='none' stroke='%2326100F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;margin-right:-16px;transition:transform .3s var(--ease)}
-.btn:hover{transform:translateY(-2px);background:#45201A}
-.btn:hover::after{transform:translateX(4px)}
-.btn:active{transform:scale(.98)}
-.btn.alt{background:var(--field-2);color:var(--ink)}
-.btn.alt::after{background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6' fill='none' stroke='%23F8E6D6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.btn.alt:hover{background:#EBD2BE}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-
-/* верхняя строка */
-.top{position:absolute;z-index:5;top:0;left:0;right:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:24px var(--m)}
-.lang{display:flex;gap:4px}
-.lang button{background:none;border:0;border-radius:999px;font:500 15px Archivo,'Noto Sans Armenian',sans-serif;color:var(--muted);padding:7px 12px;cursor:pointer}
-.lang button.on{color:var(--ink);background:var(--surface)}
-.word{font:800 24px/1 Archivo;font-stretch:62%;letter-spacing:.02em;text-decoration:none}
-.top .link{justify-self:end;font-size:15px;font-weight:500;text-decoration:none;padding:10px 20px;border-radius:999px;background:var(--ink);color:var(--accent-ink)}
-
-/* HERO: стопка папок-залов */
-.hero{position:relative;height:100svh;min-height:720px;overflow:hidden;background:var(--bg)}
-.hero h1{position:absolute;left:0;right:0;top:80px;text-align:center;font-size:clamp(120px,19vw,300px)}
-.hero .sub{position:absolute;left:50%;transform:translateX(-50%);top:calc(92px + clamp(120px,19vw,300px)*.86);width:min(46ch,90vw);text-align:center;font-size:var(--step-lead);line-height:1.35}
-.stack{position:absolute;left:7%;right:7%;top:58%;bottom:0}
-.fold{position:absolute;left:0;right:0;bottom:0;text-decoration:none;color:var(--ink);border-radius:0 18px 0 0;transition:transform .45s var(--ease)}
-.fold .tab{position:absolute;bottom:100%;height:40px;padding:0 26px;display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;white-space:nowrap;border-radius:14px 14px 0 0}
-.fold .tab small{font-weight:400;font-size:15px;color:var(--muted)}
-.fold .body{height:100%}
-.fold:not(.front):hover{transform:translateY(-14px)}
-.front .body{padding:32px 40px;display:flex;align-items:flex-start;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
-.front p{max-width:36ch}
-
+.serif{font-family:'Cormorant Garamond','Noto Serif Armenian',serif;font-weight:500;letter-spacing:-.01em}
+html[lang=hy] .serif{font-family:'Noto Serif Armenian','Cormorant Garamond',serif;font-weight:500;letter-spacing:0}
+.warm{filter:sepia(.18) saturate(1.18) contrast(1.06) brightness(.96)}
+.ey{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+html[lang=hy] .ey{letter-spacing:.08em}
+.in{max-width:1280px;margin:0 auto;padding:0 var(--m)}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font:600 15px Manrope,'Noto Sans Armenian',sans-serif;border:1px solid transparent;cursor:pointer;transition:transform .3s var(--ease),background .3s,color .3s,box-shadow .3s;white-space:nowrap}
+.btn svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn:hover{transform:translateY(-2px)}
+.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--choc);box-shadow:0 10px 30px -12px rgba(205,168,104,.8)}
+.gold:hover{box-shadow:0 16px 36px -12px rgba(205,168,104,.95)}
+.line{border-color:rgba(247,238,227,.5);color:var(--light);background:rgba(255,255,255,.04)}
+.line:hover{background:rgba(255,255,255,.12)}
+.wine{background:var(--wine);color:var(--light)}
+.wine:hover{background:var(--wine2)}
+.dline{border-color:rgba(42,22,20,.3);color:var(--ink)}
+.dline:hover{background:var(--cream2)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s}
+header .in{display:flex;align-items:center;justify-content:space-between;height:84px;gap:20px;transition:height .4s}
+header.s{background:rgba(33,16,15,.92);backdrop-filter:blur(12px)}
+header.s .in{height:68px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--gold2)}
+.logo svg{width:38px;height:38px}
+.logo b{display:block;font:600 24px/1 'Cormorant Garamond',serif;letter-spacing:.14em}
+.logo small{display:block;font-size:10px;letter-spacing:.3em;color:var(--lmute);margin-top:3px}
+nav.links{display:flex;gap:30px;font-size:14px;color:var(--lmute)}
+nav.links a:hover{color:var(--gold2)}
+.hr{display:flex;align-items:center;gap:14px}
+.lang{display:flex;border:1px solid rgba(247,238,227,.25);border-radius:999px;padding:3px}
+.lang button{background:none;border:0;color:var(--lmute);font:600 12px Manrope,'Noto Sans Armenian';padding:6px 10px;border-radius:999px;cursor:pointer}
+.lang button.on{background:var(--gold);color:var(--choc)}
+header .btn{height:44px;padding:0 20px;font-size:14px}
+.hero{position:relative;min-height:100svh;color:var(--light);display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:var(--choc)}
+.hero .ph{position:absolute;inset:0}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform:scale(1.08);animation:kb 16s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,11,10,.94) 0%,rgba(26,11,10,.82) 32%,rgba(26,11,10,.25) 62%,rgba(26,11,10,.35) 100%),linear-gradient(0deg,rgba(26,11,10,.9),transparent 35%)}
+.hero .in{position:relative;width:100%;padding-top:120px;padding-bottom:150px}
+.hero h1{font-size:clamp(48px,6.6vw,96px);line-height:1.02;margin:18px 0 22px;max-width:11ch}
+html[lang=hy] .hero h1{font-size:clamp(38px,4.8vw,70px);line-height:1.15;max-width:14ch}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero p.sub{font-size:18px;max-width:44ch;color:var(--lmute)}
+.hero .bt{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.stats{display:flex;gap:38px;margin-top:48px}
+.stats div{padding-left:16px;border-left:1px solid rgba(205,168,104,.45)}
+.stats b{display:block;font:500 32px/1 'Cormorant Garamond','Noto Serif Armenian',serif;color:var(--gold2)}
+.stats span{font-size:13px;color:var(--lmute)}
+.script{position:absolute;right:var(--m);bottom:170px;font:italic 400 clamp(28px,3vw,44px)/1.1 'Cormorant Garamond','Noto Serif Armenian',serif;color:var(--gold2);text-align:right;opacity:.9}
+.script small{display:block;font:400 16px 'Noto Serif Armenian',serif;letter-spacing:.25em;margin-top:10px;font-style:normal}
+.book{position:relative;z-index:5;margin-top:-64px}
+.bar{background:#FFFBF5;border-radius:var(--r);box-shadow:0 30px 60px -30px rgba(40,15,10,.45);display:grid;grid-template-columns:1.1fr 1fr 1fr 1.1fr auto;align-items:center;padding:14px 14px 14px 10px}
+.bar label{display:flex;align-items:center;gap:12px;padding:8px 18px;border-right:1px solid var(--cream2);cursor:pointer;min-width:0}
+.bar label:nth-of-type(4){border-right:0}
+.bar .ic{color:var(--wine2)}
+.bar .f{display:flex;flex-direction:column;min-width:0;flex:1}
+.bar .f small{font-size:12px;font-weight:600;color:var(--ink)}
+.bar input,.bar select{border:0;background:none;font:400 14px Manrope,'Noto Sans Armenian';color:var(--mute);padding:2px 0;outline:none;width:100%;appearance:none;-webkit-appearance:none}
+.bar .btn{height:56px}
 section{position:relative}
-.pad{padding-top:clamp(96px,12vw,180px);padding-bottom:clamp(96px,12vw,180px)}
-h2{font-size:var(--step-head)}
-.rv>*{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.rv.seen>*{opacity:1;transform:none}
-.rv.seen>*:nth-child(2){transition-delay:.08s}.rv.seen>*:nth-child(3){transition-delay:.16s}.rv.seen>*:nth-child(4){transition-delay:.24s}
-
-/* intro */
-.intro{background:var(--field)}
-.intro .r1{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:end}
-.intro h2{grid-column:1/8;font-weight:300;font-size:clamp(44px,5vw,76px);line-height:1}
-.intro .note{grid-column:9/13;max-width:34ch}
-.facts{margin-top:120px;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:40px}
-.facts b{display:block;font-weight:300;font-size:clamp(28px,3vw,44px);line-height:1.1}
-.facts span{display:block;margin-top:6px;font-size:var(--step-small);color:var(--muted);max-width:22ch}
-.intro .ph{margin-top:80px;display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
-.intro .ph img{grid-column:6/13;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 60%;border-radius:18px}
-.intro .ph p{grid-column:1/5;align-self:end;font-size:var(--step-small);color:var(--muted)}
-
-/* залы */
-.halls .col{max-width:640px;margin:0 auto}
-.giant{white-space:nowrap;line-height:.8}
-.halls .lead{margin:28px 0}
-.bars{display:flex;flex-direction:column;gap:6px}
-.bars details{background:var(--surface);border-radius:16px;overflow:hidden}
-.bars summary{list-style:none;display:flex;align-items:center;gap:14px;min-height:64px;padding:0 20px;cursor:pointer;font-weight:500}
-.bars summary::-webkit-details-marker{display:none}
-.bars summary .hy{font-family:'Noto Sans Armenian';font-weight:600;font-size:22px;min-width:64px}
-.bars summary .nm{font-weight:700}
-.bars summary .ts{color:var(--muted);font-weight:400}
-.bars summary::after{content:"+";margin-left:auto;font-size:26px;font-weight:300;transition:transform .3s var(--ease)}
-.bars details[open] summary::after{transform:rotate(45deg)}
-.bars .panel{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:6px 20px 22px}
-.bars .panel img{width:200px;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
-.bars dl{display:grid;gap:12px;align-content:start}
-.bars dl div{display:flex;justify-content:space-between;gap:16px}
-.bars dt{color:var(--muted)}
-.bars dd{text-align:right;font-weight:500}
-.bars .panel .btn{margin-top:8px;justify-self:start}
-
-/* кухня */
-.kitchen{background:var(--field);min-height:88svh;display:grid;grid-template-columns:1fr 1fr}
-.kitchen .l{display:grid;place-items:center;padding:40px}
-.kitchen .l img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;transition:opacity .4s}
-.kitchen .r{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(40px,6vw,96px) var(--m) clamp(40px,6vw,96px) 24px;gap:48px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tabs button{background:var(--field-2);border:0;border-radius:999px;font:500 16px Archivo,'Noto Sans Armenian',sans-serif;color:var(--ink);cursor:pointer;padding:10px 18px}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--accent-ink)}
-.kitchen h2{font-size:clamp(56px,7vw,112px)}
-.kitchen .desc{margin-top:28px;max-width:34ch;font-size:var(--step-lead);line-height:1.35}
-.cells{display:flex;gap:10px;flex-wrap:wrap}
-
-/* галерея */
-.gallery h2{font-size:clamp(40px,4.4vw,68px);margin-bottom:40px}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.tile{border-radius:18px;overflow:hidden}
-.tile img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.tile .strip{min-height:88px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:var(--step-small)}
-.tile .strip b{font-weight:600}
-.tile:nth-child(1) .strip{background:var(--ink);color:var(--accent-ink)}
-.tile:nth-child(2) .strip{background:var(--f5);color:#FFF3E8}
-.tile:nth-child(3) .strip{background:var(--field);color:var(--ink)}
-.tile:nth-child(4) .strip{background:var(--f2);color:var(--ink)}
-.tile .strip span{display:flex;justify-content:space-between;gap:10px}
-
-/* как забронировать */
-.how{background:var(--ink);color:var(--accent-ink)}
-.how .g{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:start}
-.how .t{grid-column:1/6}
-.how h2{font-size:clamp(48px,5.6vw,92px)}
-.how .t p{margin-top:24px;max-width:30ch;color:#E9C9B4}
-.slip{grid-column:7/12;background:var(--field);color:var(--ink);padding:36px 32px 56px;font-variant-numeric:tabular-nums;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),95% 100%,90% calc(100% - 14px),85% 100%,80% calc(100% - 14px),75% 100%,70% calc(100% - 14px),65% 100%,60% calc(100% - 14px),55% 100%,50% calc(100% - 14px),45% 100%,40% calc(100% - 14px),35% 100%,30% calc(100% - 14px),25% 100%,20% calc(100% - 14px),15% 100%,10% calc(100% - 14px),5% 100%,0 calc(100% - 14px))}
-.slip .hd{font-weight:700;margin:28px 0 10px}
-.slip .hd:first-child{margin-top:0}
-.slip .row{display:flex;align-items:baseline;gap:10px;padding:6px 0}
-.slip .row i{flex:1;height:4px;align-self:center;background-image:radial-gradient(circle,var(--muted) 1.6px,transparent 1.8px);background-size:10px 4px;opacity:.6}
-.slip .row span:last-child{text-align:right;color:var(--muted)}
-.slip .fin{margin:28px -32px 0;background:var(--ink);color:var(--field);min-height:48px;display:flex;align-items:center;padding:0 32px;font-weight:600}
-
-/* приглашение — купон, который заполняется вживую */
-.coupon{display:grid;grid-template-columns:46% 54%;background:var(--f5);color:#FFF3E8;border-radius:22px;max-width:1180px;margin:0 auto;-webkit-mask:radial-gradient(circle 14px at 46% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 14px at 46% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 14px at 46% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 14px at 46% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
-.coupon .a{padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;border-right:5px dotted var(--bg)}
-.coupon h2{font-size:clamp(44px,4.6vw,76px)}
-.card{background:var(--field);color:var(--ink);padding:28px;border-radius:14px;aspect-ratio:7/5;display:flex;flex-direction:column;justify-content:space-between;max-width:420px}
-.card .c1{font:800 28px/1 Archivo,'Noto Sans Armenian';font-stretch:62%;letter-spacing:.02em}
-.card .c2{font-size:var(--step-lead);line-height:1.25;font-weight:600}
-.card .c3{color:var(--muted);font-size:var(--step-small)}
-.coupon form{padding:48px;display:flex;flex-direction:column;gap:10px}
-.coupon select,.coupon input{height:54px;border:0;border-radius:14px;background:#C27360;color:#FFF3E8;font:400 16px Archivo,'Noto Sans Armenian',sans-serif;padding:0 18px;appearance:none;-webkit-appearance:none;width:100%}
-.coupon input::placeholder{color:#F7D9C8}
-.coupon input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1)}
-.coupon .btn{width:100%;margin-top:6px;background:var(--field);color:var(--ink)}
-.coupon .btn::after{background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6' fill='none' stroke='%23F8E6D6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.coupon .btn:hover{background:#fff}
-.coupon .hint{font-size:var(--step-small);color:#F7D9C8}
-
-/* подвал — оборот открытки */
-footer{background:var(--ink);color:var(--accent-ink);padding:80px var(--m) 32px}
-footer .big{white-space:nowrap;line-height:.8;color:var(--bg)}
-footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:40px;font-size:var(--step-small);color:#E9C9B4}
-
-/* телефон */
-
-/* ===== роскошь: кость, гранат, золото ===== */
-.word{font:600 26px/1 'Cormorant Garamond',serif;letter-spacing:.08em}
-.hero h1{font-weight:400;letter-spacing:-.035em;color:var(--accent)}
-.hero h1::after{content:"Հյուր";display:block;font:400 clamp(18px,1.6vw,26px)/1 'Noto Serif Armenian',serif;letter-spacing:.3em;color:var(--gold);margin-top:.28em}
-.hero .sub{top:calc(150px + clamp(120px,19vw,300px)*.9)}
-.top .link{background:var(--accent)}
-.btn:hover{background:#5E0E1B}
-.fold:nth-child(5) .tab,.fold:nth-child(5) .tab small{color:#FBF3EA}
-.fold:nth-child(4) .tab small{color:var(--ink)}
-.front{box-shadow:0 -1px 0 rgba(122,20,36,.08)}
-.front b{font-family:'Cormorant Garamond','Noto Serif Armenian',serif;font-weight:600;font-size:clamp(26px,2.2vw,34px)!important;color:var(--accent)}
-.intro h2{font-family:'Cormorant Garamond','Noto Serif Armenian',serif;font-weight:400;font-size:clamp(52px,6vw,92px);letter-spacing:-.02em}
-.facts b{font-family:'Cormorant Garamond','Noto Serif Armenian',serif;font-weight:500;font-size:clamp(40px,4vw,60px);color:var(--accent)}
-.halls{background:var(--bg)}
-.giant{color:var(--accent)}
-.bars details{background:var(--field-2)}
-.bars details[open]{background:var(--surface)}
-.bars summary .hy{font-family:'Noto Serif Armenian',serif;font-weight:500;color:var(--accent)}
-.tabs button[aria-selected=true]{background:var(--accent)}
-.kitchen h2{color:var(--accent)}
-.tile:nth-child(1) .strip{background:var(--accent)}
-.tile:nth-child(2) .strip{background:var(--ink);color:var(--accent-ink)}
-.tile:nth-child(4) .strip{background:var(--f3)}
-.how{background:var(--accent)}
-.how h2{color:#FBF3EA}
-.how .t p{color:#F1D6CF}
-.slip .fin{background:var(--ink)}
-.coupon{background:var(--ink)}
-.coupon select,.coupon input{background:#4A2328;color:#FBF3EA}
-.coupon input::placeholder{color:#D8B9B3}
-.coupon .hint{color:#D8B9B3}
-.coupon .a{border-color:var(--bg)}
-.card .c1{font:600 26px/1 'Cormorant Garamond','Noto Serif Armenian',serif;letter-spacing:.08em;color:var(--accent)}
-.card .c2{font-family:'Cormorant Garamond','Noto Serif Armenian',serif;font-size:clamp(26px,2.4vw,34px);font-weight:500}
-footer{background:var(--ink)}
-footer .big{color:var(--gold)}
-
-@media(max-width:860px){
-  .top{grid-template-columns:auto 1fr auto;padding:18px 16px}
-  .word{justify-self:center}
-  .top .link{padding:9px 14px;font-size:14px}
-  .hero{min-height:700px}
-  .hero h1{top:92px;font-size:38vw}
-  .hero .sub{top:calc(140px + 33vw);font-size:17px}
-  .stack{left:0;right:0;top:auto;height:44svh;min-height:300px}
-  .fold{border-radius:0}
-  .fold .tab{height:34px;font-size:16px;padding:0 16px}
-  .fold .tab small{display:none}
-  .front .body{padding:22px 16px}
-  .front .btn{width:100%}
-  .intro .r1,.intro .ph,.how .g{grid-template-columns:1fr}
-  .intro h2,.intro .note,.intro .ph img,.intro .ph p,.how .t,.slip{grid-column:1/-1}
-  .intro h2{font-size:11vw}
-  .facts{grid-template-columns:1fr 1fr;row-gap:32px;margin-top:64px}
-  .intro .ph p{order:2}
-  .bars .panel{grid-template-columns:1fr}.bars .panel img{width:100%;aspect-ratio:4/3}
-  .bars summary .ts{display:none}
-  .kitchen{grid-template-columns:1fr}.kitchen .l{padding:16px}
-  .kitchen .r{padding:24px 16px 56px}
-  .cells .btn{width:100%}
-  .tiles{grid-template-columns:1fr 1fr;gap:8px}
-  .tile .strip span:last-child{display:none}
-  .slip{margin-top:40px;padding:28px 20px 50px}
-  .slip .fin{margin:24px -20px 0;padding:0 20px}
-  .coupon{grid-template-columns:1fr;-webkit-mask:none;mask:none}
-  .coupon .a{border-right:0;border-bottom:5px dotted var(--bg);padding:28px 20px}
-  .coupon form{padding:24px 20px 28px}
+.pad{padding:clamp(90px,10vw,140px) 0}
+.h2{font-size:clamp(40px,4.4vw,64px);line-height:1.05}
+html[lang=hy] .h2{font-size:clamp(30px,3.2vw,46px);line-height:1.2}
+.h2 em{font-style:italic;color:var(--wine2)}
+html[lang=hy] .h2 em,html[lang=hy] .hero h1 em{font-style:normal}
+.dark .h2 em,.events .h2 em{color:var(--gold2)}
+.lead{color:var(--mute);max-width:46ch;margin-top:18px}
+.dark{background:var(--choc);color:var(--light)}
+.dark .lead{color:var(--lmute)}
+.about .g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:center}
+.about .pics{position:relative;height:clamp(420px,46vw,600px)}
+.about .pics img{position:absolute;object-fit:cover;border-radius:var(--r)}
+.about .pics .a{left:0;top:0;width:70%;height:82%}
+.about .pics .b{right:0;bottom:0;width:48%;height:52%;border:8px solid var(--cream)}
+.about .feat{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin-top:36px}
+.about .feat>div{display:flex;gap:14px;align-items:flex-start}
+.about .feat .ico{width:46px;height:46px;border-radius:50%;background:var(--cream2);display:grid;place-items:center;color:var(--wine2);flex:none}
+.about .feat b{display:block;font-weight:600;font-size:15px}
+.about .feat span span{font-size:14px;color:var(--mute)}
+.about .bt{margin-top:38px;display:flex;gap:12px;flex-wrap:wrap}
+.halls .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:48px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(205,168,104,.5);background:none;color:var(--gold2);cursor:pointer;display:grid;place-items:center;transition:.3s}
+.arrows button:hover{background:var(--gold);color:var(--choc)}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--m) 10px max(var(--m),calc((100vw - 1280px)/2 + var(--m)));scroll-padding-left:max(var(--m),calc((100vw - 1280px)/2 + var(--m)));scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.hall{flex:0 0 min(360px,80vw);scroll-snap-align:start;border-radius:var(--r);overflow:hidden;background:var(--choc2);transition:transform .5s var(--ease)}
+.hall:hover{transform:translateY(-6px)}
+.hall .im{position:relative;aspect-ratio:4/3.4;overflow:hidden}
+.hall .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.hall:hover .im img{transform:scale(1.07)}
+.hall .im::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(33,16,15,.85),transparent 55%)}
+.hall .gl{position:absolute;left:22px;bottom:14px;z-index:2;font:500 46px/1 'Noto Serif Armenian',serif;color:var(--gold2)}
+.hall .tx{padding:22px 24px 26px}
+.hall h3{font-size:28px;line-height:1.1}
+.hall .t{color:var(--gold2);font-style:italic;font-family:'Cormorant Garamond','Noto Serif Armenian',serif;font-size:20px;margin-top:4px}
+html[lang=hy] .hall .t{font-style:normal;font-size:17px}
+.hall .meta{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:13px;color:var(--lmute);gap:10px}
+.hall .meta a{width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--choc);display:grid;place-items:center;transition:.3s;flex:none}
+.hall .meta a:hover{transform:rotate(-45deg)}
+.menu .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:48px}
+.dishes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.dish{border-radius:var(--r);overflow:hidden;background:var(--choc);color:var(--light);transition:transform .5s var(--ease)}
+.dish:hover{transform:translateY(-6px)}
+.dish .im{aspect-ratio:1/1;overflow:hidden}
+.dish img{width:100%;height:100%;object-fit:cover;transform:scale(1.6);transition:transform 1.2s var(--ease)}
+.dish:hover img{transform:scale(1.7)}
+.dish .tx{padding:18px 20px 22px}
+.dish small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.dish h3{font-size:24px;margin:4px 0;line-height:1.15}
+.dish p{font-size:13px;color:var(--lmute)}
+.events{background:var(--wine);color:var(--light);overflow:hidden}
+.events .g{display:grid;grid-template-columns:1.05fr 1fr;min-height:560px}
+.events .ph{position:relative}
+.events .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.events .tx{padding:clamp(56px,7vw,110px) var(--m)}
+.events .lead{color:rgba(247,238,227,.8)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 36px}
+.chip{display:flex;align-items:center;gap:10px;height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(226,197,144,.45);font-size:14px;font-weight:500}
+.chip .ic{color:var(--gold2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.step{background:#FFFBF5;border-radius:var(--r);padding:32px 30px 36px}
+.step .n{font:500 54px/1 'Cormorant Garamond',serif;color:var(--gold)}
+.step h3{font-size:26px;margin:14px 0 8px;line-height:1.15}
+.step p{color:var(--mute);font-size:15px}
+.cta .card{border-radius:calc(var(--r) + 8px);background:var(--choc);color:var(--light);display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden}
+.cta .l{padding:clamp(32px,5vw,72px)}
+.cta .lead{color:var(--lmute)}
+.cta .h2 em{color:var(--gold2)}
+.cta form{display:grid;gap:10px;margin-top:28px;max-width:440px}
+.cta select,.cta input{height:54px;border-radius:14px;border:1px solid rgba(247,238,227,.18);background:rgba(255,255,255,.05);color:var(--light);font:400 15px Manrope,'Noto Sans Armenian';padding:0 18px;width:100%;appearance:none;-webkit-appearance:none;outline:none}
+.cta select:focus,.cta input:focus{border-color:var(--gold)}
+.cta option{color:#222}
+.cta input::placeholder{color:rgba(247,238,227,.55)}
+.cta .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cta .btn{justify-content:center;width:100%;height:56px;margin-top:6px}
+.cta .r{position:relative;min-height:440px}
+.cta .r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.inv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-3deg);width:min(330px,82%);background:#FFFBF5;color:var(--ink);border-radius:16px;padding:30px 26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);text-align:center}
+.inv .o{font-size:11px;letter-spacing:.3em;color:var(--gold);font-weight:600}
+.inv .n1{font:500 34px/1.1 'Cormorant Garamond','Noto Serif Armenian',serif;margin:14px 0 16px;color:var(--wine);overflow-wrap:anywhere}
+.inv .n2{line-height:1.5}
+.inv .n2{font-size:14px;color:var(--mute)}
+.inv .n3{margin-top:16px;padding-top:14px;border-top:1px solid var(--cream2);font:italic 500 19px 'Cormorant Garamond','Noto Serif Armenian',serif}
+footer{background:var(--choc);color:var(--lmute);padding:70px 0 30px}
+footer .g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer h4{color:var(--light);font-size:15px;margin-bottom:14px}
+footer p,footer .g a:not(.logo){font-size:14px;display:block;margin-bottom:8px}
+footer .bot{display:flex;justify-content:space-between;margin-top:56px;padding-top:24px;border-top:1px solid rgba(247,238,227,.12);font-size:13px;flex-wrap:wrap;gap:10px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.seen{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media(max-width:1100px){
+  nav.links{display:none}
+  .bar{grid-template-columns:1fr 1fr;gap:4px;padding:12px}
+  .bar label{border-right:0!important;border-bottom:1px solid var(--cream2);padding:12px 10px}
+  .bar .btn{grid-column:1/-1;justify-content:center;margin-top:8px}
+  .dishes{grid-template-columns:1fr 1fr}
+  .events .g,.cta .card,.about .g{grid-template-columns:1fr}
+  .events .ph{min-height:340px}
+  .steps{grid-template-columns:1fr}
+  footer .g{grid-template-columns:1fr 1fr}
+  .script{display:none}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv>*{opacity:1;transform:none}html{scroll-behavior:auto}}
-
-/* ===== первый экран без наложений: поток вместо абсолютов ===== */
-.hero{display:flex;flex-direction:column;height:auto;min-height:100svh}
-.hero h1{position:relative;top:auto;margin-top:84px}
-.hero .sub{position:relative;top:auto;left:auto;transform:none;margin:28px auto 0}
-.stack{position:relative;top:auto;left:auto;right:auto;margin:84px 7% 0;flex:1;min-height:440px}
-@media(max-width:860px){
-  .hero{min-height:100svh}
-  .hero h1{margin-top:76px}
-  .hero .sub{margin-top:22px}
-  .stack{margin:64px 0 0;height:auto;min-height:330px}
+@media(max-width:640px){
+  header .in{height:68px}
+  header .hr>.btn{display:none}
+  .logo small{display:none}
+  .hero{justify-content:flex-end}
+  .hero .ph img{object-position:58% 50%}
+  .hero .ph::after{background:linear-gradient(0deg,rgba(26,11,10,.97) 0%,rgba(26,11,10,.85) 45%,rgba(26,11,10,.25) 75%,rgba(26,11,10,.55) 100%)}
+  .hero .in{padding-top:110px;padding-bottom:96px}
+  .hero h1{font-size:46px}
+  html[lang=hy] .hero h1{font-size:34px}
+  .hero p.sub{font-size:16px}
+  .hero .bt .btn{flex:1;justify-content:center}
+  .stats{gap:16px;margin-top:34px}
+  .stats div{padding-left:12px}
+  .stats b{font-size:24px}
+  .stats span{font-size:12px}
+  .book{margin-top:-40px}
+  .bar{grid-template-columns:1fr}
+  .about .feat{grid-template-columns:1fr}
+  .about .pics{height:380px}
+  .dishes{gap:12px}
+  .dish h3{font-size:20px}
+  .dish .tx{padding:14px}
+  .dish p{display:none}
+  .cta .row2{grid-template-columns:1fr}
+  .cta .r{min-height:380px}
+  .about .bt .btn,.events .tx>.btn{width:100%;justify-content:center}
+  footer .g{grid-template-columns:1fr}
 }
-@media(max-height:640px) and (min-width:861px){.hero h1{font-size:clamp(100px,14vw,200px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="mk" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor"/><path d="M24 7l3.5 9.5L37 13l-3.5 9.5L43 24l-9.5 1.5L37 35l-9.5-3.5L24 41l-3.5-9.5L11 35l3.5-9.5L5 24l9.5-1.5L11 13l9.5 3.5z" fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"/><text x="24" y="30" text-anchor="middle" font-family="Noto Serif Armenian" font-size="16" fill="currentColor">Հ</text></symbol>
+</defs></svg>
+
+<header id="hd"><div class="in">
+  <a class="logo" href="#top"><svg><use href="#mk"/></svg><span><b>HYUR</b><small data-i="logo_sub"></small></span></a>
+  <nav class="links"><a href="#about" data-i="n1"></a><a href="#halls" data-i="n2"></a><a href="#menu" data-i="n3"></a><a href="#events" data-i="n4"></a><a href="#contact" data-i="n5"></a></nav>
+  <div class="hr">
+    <div class="lang"><button data-l="ru">RU</button><button data-l="hy">ՀՅ</button><button data-l="en">EN</button></div>
+    <a class="btn gold" href="#contact"><span data-i="book"></span></a>
+  </div>
+</div></header>
 
 <section class="hero" id="top">
-  <div class="top">
-    <div class="lang" role="group" aria-label="Language"><button data-l="ru">RU</button><button data-l="hy">ՀՅ</button><button data-l="en">EN</button></div>
-    <a class="word" href="#top" aria-label="Hyur">HYUR</a>
-    <a class="link" href="#invite" data-i="nav_short"></a>
+  <div class="ph"><img class="warm" src="img/3.jpg" alt="" width="960" height="1280"></div>
+  <div class="in">
+    <div class="ey" data-i="h_ey"></div>
+    <h1 class="serif" data-h="h1"></h1>
+    <p class="sub" data-i="h_sub"></p>
+    <div class="bt"><a class="btn gold" href="#contact"><span data-i="book"></span><svg><use href="#arr"/></svg></a><a class="btn line" href="#halls"><span data-i="see"></span></a></div>
+    <div class="stats"><div><b>6</b><span data-i="s1"></span></div><div><b data-i="s2b"></b><span data-i="s2"></span></div><div><b data-i="s3b"></b><span data-i="s3"></span></div></div>
   </div>
-  <h1 class="disp">Hyur</h1>
-  <p class="sub" data-i="sub"></p>
-  <div class="stack" id="stack"></div>
+  <div class="script"><span data-i="script"></span><small>Հյուր · Hyur</small></div>
 </section>
 
-<section class="intro pad wrap" id="about">
-  <div class="r1 rv"><h2 data-i="h_intro"></h2><p class="note" data-i="note"></p></div>
-  <div class="facts rv">
-    <div><b>6</b><span data-i="f1"></span></div>
-    <div><b data-i="f2v"></b><span data-i="f2"></span></div>
-    <div><b data-i="f3v"></b><span data-i="f3"></span></div>
-    <div><b data-i="f4v"></b><span data-i="f4"></span></div>
-  </div>
-  <div class="ph rv"><p data-i="cap_table"></p><img src="img/2.jpg" width="1600" height="1000" alt="" data-alt="alt_table" loading="lazy"></div>
-</section>
+<div class="book in">
+  <form class="bar" id="bar">
+    <label><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="f"><small data-i="b_date"></small><input type="text" id="bDate" data-ph="b_date_ph"></span></label>
+    <label><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg><span class="f"><small data-i="b_guests"></small><input type="number" min="1" id="bGuests" data-ph="b_guests_ph" inputmode="numeric"></span></label>
+    <label><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/></svg><span class="f"><small data-i="b_occ"></small><select id="bOcc"></select></span></label>
+    <label><svg class="ic" viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6"/></svg><span class="f"><small data-i="b_hall"></small><select id="bHall"></select></span></label>
+    <button class="btn wine" type="submit"><span data-i="check"></span><svg><use href="#arr"/></svg></button>
+  </form>
+</div>
 
-<section class="halls pad wrap" id="halls">
-  <div class="col">
-    <h2 class="disp giant" id="giant" data-i="giant"></h2>
-    <p class="lead" data-i="halls_lead"></p>
-    <div class="bars" id="bars"></div>
-  </div>
-</section>
-
-<section class="kitchen" id="kitchen">
-  <div class="l"><img id="kimg" src="img/1.jpg" width="1200" height="1200" alt=""></div>
-  <div class="r rv">
-    <div class="tabs" role="tablist" id="ktabs"></div>
-    <div><h2 class="disp" data-i="h_kitchen"></h2><p class="desc" id="kdesc"></p></div>
-    <div class="cells"><a class="btn" href="#invite" data-i="nav_book"></a><a class="btn alt" href="#invite" data-i="ask_menu"></a></div>
-  </div>
-</section>
-
-<section class="gallery pad wrap" id="gallery">
-  <h2 class="disp rv"><span data-i="h_gallery"></span></h2>
-  <div class="tiles rv" id="tiles"></div>
-</section>
-
-<section class="how pad wrap" id="how">
-  <div class="g">
-    <div class="t rv"><h2 class="disp" data-i="h_how"></h2><p data-i="p_how"></p></div>
-    <div class="slip rv" id="slip"></div>
-  </div>
-</section>
-
-<section class="invite pad wrap" id="invite">
-  <div class="coupon">
-    <div class="a">
-      <h2 class="disp" data-i="h_inv"></h2>
-      <div class="card" aria-live="polite">
-        <div class="c1">HYUR <span id="pvHall"></span></div>
-        <div class="c2" id="pvMain"></div>
-        <div class="c3" id="pvSub"></div>
-      </div>
-      <p data-i="p_inv"></p>
+<section class="about pad" id="about"><div class="in g">
+  <div class="pics rv"><img class="a warm" src="img/2.jpg" alt="" data-alt="alt_table" loading="lazy"><img class="b warm" src="img/1.jpg" alt="" data-alt="alt_cheese" loading="lazy"></div>
+  <div>
+    <div class="ey rv" data-i="a_ey"></div>
+    <h2 class="h2 serif rv d1" data-h="a_h"></h2>
+    <p class="lead rv d2" data-i="a_p"></p>
+    <div class="feat rv d3">
+      <div><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6"/></svg></span><span><b data-i="fa1"></b><span data-i="fa1p"></span></span></div>
+      <div><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3c2 3 5 5 5 9a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-7.5z"/></svg></span><span><b data-i="fa2"></b><span data-i="fa2p"></span></span></div>
+      <div><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M8 3v7a4 4 0 008 0V3M12 14v7M8 21h8"/></svg></span><span><b data-i="fa3"></b><span data-i="fa3p"></span></span></div>
+      <div><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M20.8 6.6a5 5 0 00-8.8-2.2 5 5 0 00-8.8 2.2c-.6 4.8 8.8 13 8.8 13s9.4-8.2 8.8-13z"/></svg></span><span><b data-i="fa4"></b><span data-i="fa4p"></span></span></div>
     </div>
+    <div class="bt rv"><a class="btn wine" href="#contact"><span data-i="book"></span><svg><use href="#arr"/></svg></a><a class="btn dline" href="#halls"><span data-i="see"></span></a></div>
+  </div>
+</div></section>
+
+<section class="halls dark pad" id="halls">
+  <div class="in top">
+    <div><div class="ey rv" data-i="hl_ey"></div><h2 class="h2 serif rv d1" data-h="hl_h"></h2><p class="lead rv d2" data-i="hl_p"></p></div>
+    <div class="arrows rv"><button aria-label="Назад" id="prev"><svg width="20" height="20" style="transform:scaleX(-1)"><use href="#arr"/></svg></button><button aria-label="Вперёд" id="next"><svg width="20" height="20"><use href="#arr"/></svg></button></div>
+  </div>
+  <div class="rail" id="rail"></div>
+</section>
+
+<section class="menu pad" id="menu"><div class="in">
+  <div class="top"><div><div class="ey rv" data-i="m_ey"></div><h2 class="h2 serif rv d1" data-h="m_h"></h2></div><p class="lead rv d2" data-i="m_p" style="margin:0"></p></div>
+  <div class="dishes" id="dishes"></div>
+</div></section>
+
+<section class="events" id="events"><div class="g">
+  <div class="ph"><img class="warm" src="img/2.jpg" alt="" data-alt="alt_table" loading="lazy" style="object-position:center 65%"></div>
+  <div class="tx">
+    <div class="ey rv" data-i="e_ey" style="color:var(--gold2)"></div>
+    <h2 class="h2 serif rv d1" data-h="e_h"></h2>
+    <p class="lead rv d2" data-i="e_p"></p>
+    <div class="chips rv d3" id="chips"></div>
+    <a class="btn gold rv" href="#contact"><span data-i="book"></span><svg><use href="#arr"/></svg></a>
+  </div>
+</div></section>
+
+<section class="pad"><div class="in">
+  <div class="ey rv" data-i="st_ey"></div>
+  <h2 class="h2 serif rv d1" data-h="st_h"></h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="cta" id="contact" style="padding-bottom:clamp(90px,10vw,140px)"><div class="in"><div class="card rv">
+  <div class="l">
+    <div class="ey" data-i="c_ey"></div>
+    <h2 class="h2 serif" data-h="c_h" style="margin-top:12px"></h2>
+    <p class="lead" data-i="c_p"></p>
     <form id="form">
-      <label class="sr" for="fOcc" data-i="l_occ"></label><select id="fOcc"></select>
-      <label class="sr" for="fDate" data-i="l_date"></label><input id="fDate" type="date">
-      <label class="sr" for="fGuests" data-i="l_guests"></label><input id="fGuests" type="number" min="1" inputmode="numeric">
-      <label class="sr" for="fHall" data-i="l_hall"></label><select id="fHall"></select>
-      <label class="sr" for="fName" data-i="l_name"></label><input id="fName" type="text" autocomplete="name">
-      <button class="btn" type="submit" data-i="send"></button>
-      <p class="hint" data-i="hint"></p>
+      <input id="fName" type="text" autocomplete="name" data-ph="f_name" aria-label="name">
+      <div class="row2"><select id="fOcc" aria-label="occasion"></select><input id="fDate" type="text" data-ph="b_date_ph" aria-label="date"></div>
+      <div class="row2"><input id="fGuests" type="number" min="1" inputmode="numeric" data-ph="b_guests_ph" aria-label="guests"><select id="fHall" aria-label="hall"></select></div>
+      <button class="btn gold" type="submit"><span data-i="send"></span><svg><use href="#arr"/></svg></button>
     </form>
   </div>
-</section>
+  <div class="r"><img class="warm" src="img/1.jpg" alt="" loading="lazy">
+    <div class="inv" aria-live="polite"><div class="o" data-i="inv_o"></div><div class="n1" id="pv1"></div><div class="n2" id="pv2"></div><div class="n3" id="pv3"></div></div>
+  </div>
+</div></div></section>
 
-<footer>
-  <div class="big disp" id="fbig" aria-hidden="true">Hyur</div>
-  <div class="row"><span>Հյուր · <span data-i="foot"></span></span><span data-i="foot2"></span><span>© 2026 Hyur</span></div>
-</footer>
+<footer><div class="in">
+  <div class="g">
+    <div><a class="logo" href="#top"><svg><use href="#mk"/></svg><span><b>HYUR</b><small data-i="logo_sub"></small></span></a><p style="margin-top:18px;max-width:32ch" data-i="f_about"></p></div>
+    <div><h4 data-i="f_nav"></h4><a href="#halls" data-i="n2"></a><a href="#menu" data-i="n3"></a><a href="#events" data-i="n4"></a><a href="#contact" data-i="n5"></a></div>
+    <div><h4 data-i="f_contacts"></h4><p data-i="f_addr"></p><p data-i="f_phone"></p><p>WhatsApp</p></div>
+    <div><h4 data-i="f_hours"></h4><p data-i="f_hours_v"></p></div>
+  </div>
+  <div class="bot"><span>© 2026 HYUR · Հյուր</span><span data-i="f_city"></span></div>
+</div></footer>
 
 <script>
 const T={
-ru:{nav_book:"Забронировать дату",nav_short:"Бронь",sub:"Шесть банкетных залов в Ереване — для корпоративов, юбилеев и дней рождения. Hyur по-армянски значит «гость».",
-front:"Каждый зал назван в честь армянского тоста. Выберите свой — или доверьтесь нам.",
-h_intro:"Гость — главный за столом",note:"В армянском доме гостю отдают лучшее место за столом. Из этого правила мы сделали шесть залов: от камерного ужина до большого застолья.",
-f1:"залов разного размера",f2v:"Мангал",f2:"шашлык и грибы на углях",f3v:"Стол",f3:"сыры, мясо, зелень и салаты",f4v:"Ереван",f4:"адрес уточняется",
-cap_table:"Так накрывают стол на большую компанию.",alt_table:"Длинный накрытый банкетный стол",
-giant:"Залы",halls_lead:"Шесть залов — шесть тостов. Откройте любой, чтобы посмотреть.",
-toast:"Тост",cap:"Вместимость",tbd:"уточняется",fits:"Лучше всего для",pick:"Выбрать зал",
-tabs:["Сыры и мясо","Мангал","Застолье"],kdesc:["Сырные и мясные тарелки с зеленью и томатами — с них начинается стол.","Шашлык, грибы и картофель с углей, на лаваше.","Один длинный стол на всю компанию — так здесь празднуют."],
-h_kitchen:"Армянский стол",ask_menu:"Спросить о меню",
-h_gallery:"Как это выглядит",tiles:[["Сырная тарелка","Кухня","Сыры, зелень, томаты"],["Банкетный стол","Застолье","Длинный стол"],["Зал","Сервировка","Готов к гостям"],["Зал","У окна","Дневной свет"]],
-h_how:"Как забронировать",p_how:"От первого сообщения до первого тоста — без лишних звонков.",
-slip:[["Сегодня",[["Пишете в WhatsApp или звоните","1 сообщение"],["Называете дату и число гостей","дата, гости"]]],["До праздника",[["Выбираете зал","6 залов"],["Собираем меню","по вашему вкусу"]]]],fin:"Праздник — ваш, хлопоты — наши",
-h_inv:"Ваше приглашение",p_inv:"Заполните поля — приглашение соберётся само. Кнопка отправит заявку нам в WhatsApp.",
-occ:["День рождения","Юбилей","Корпоратив","Семейный праздник"],l_occ:"Повод",l_date:"Дата",l_guests:"Сколько гостей",l_hall:"Зал",l_name:"Ваше имя",
-ph_guests:"Сколько гостей",ph_name:"Ваше имя",anyHall:"Любой зал — подскажите",send:"Отправить в WhatsApp",hint:"Мы ответим и подтвердим, свободен ли зал.",
-pvNo:"дата не выбрана",guests:"гостей",msg:"Здравствуйте! Хочу забронировать",
-foot:"банкетные залы в Ереване",foot2:"Телефон и адрес уточняются"},
-hy:{nav_book:"Ամրագրել ամսաթիվը",nav_short:"Ամրագրել",sub:"Վեց բանկետային սրահ Երևանում՝ կորպորատիվների, հոբելյանների և ծննդյան օրերի համար։ Այստեղ դուք մեր հյուրն եք։",
-front:"Յուրաքանչյուր սրահ կրում է հայկական կենացի անուն։ Ընտրեք ձերը կամ վստահեք մեզ։",
-h_intro:"Հյուրը սեղանի գլխին է",note:"Հայկական տանը հյուրին տալիս են սեղանի լավագույն տեղը։ Այդ կանոնից մենք ստեղծել ենք վեց սրահ՝ մտերմիկ ընթրիքից մինչև մեծ խնջույք։",
-f1:"տարբեր չափերի սրահ",f2v:"Խորոված",f2:"միս և սունկ ածուխի վրա",f3v:"Սեղան",f3:"պանիր, միս, կանաչի և աղցաններ",f4v:"Երևան",f4:"հասցեն ճշտվում է",
-cap_table:"Այսպես է գցվում սեղանը մեծ ընկերության համար։",alt_table:"Երկար գցված բանկետային սեղան",
-giant:"Սրահներ",halls_lead:"Վեց սրահ՝ վեց կենաց։ Բացեք ցանկացածը՝ դիտելու համար։",
-toast:"Կենաց",cap:"Տարողություն",tbd:"ճշտվում է",fits:"Լավագույնս՝",pick:"Ընտրել սրահը",
-tabs:["Պանիր և միս","Խորոված","Խնջույք"],kdesc:["Պանրի և մսի ափսեներ կանաչիով և լոլիկով՝ դրանցով է սկսվում սեղանը։","Խորոված, սունկ և կարտոֆիլ ածուխի վրա՝ լավաշի վրա։","Մեկ երկար սեղան ամբողջ ընկերության համար՝ այսպես են տոնում այստեղ։"],
-h_kitchen:"Հայկական սեղան",ask_menu:"Հարցնել մենյուի մասին",
-h_gallery:"Ինչպես է այն երևում",tiles:[["Պանրի ափսե","Խոհանոց","Պանիր, կանաչի, լոլիկ"],["Բանկետային սեղան","Խնջույք","Երկար սեղան"],["Սրահ","Սպասք","Պատրաստ է հյուրերի համար"],["Սրահ","Պատուհանի մոտ","Ցերեկային լույս"]],
-h_how:"Ինչպես ամրագրել",p_how:"Առաջին հաղորդագրությունից մինչև առաջին կենացը՝ առանց ավելորդ զանգերի։",
-slip:[["Այսօր",[["Գրում եք WhatsApp-ով կամ զանգում","1 հաղորդագրություն"],["Ասում եք ամսաթիվը և հյուրերի թիվը","ամսաթիվ, հյուրեր"]]],["Մինչև տոնը",[["Ընտրում եք սրահը","6 սրահ"],["Կազմում ենք մենյուն","ձեր ճաշակով"]]]],fin:"Տոնը՝ ձերը, հոգսը՝ մերը",
-h_inv:"Ձեր հրավերը",p_inv:"Լրացրեք դաշտերը՝ հրավերը կկազմվի ինքնին։ Կոճակը հայտը կուղարկի մեզ WhatsApp-ով։",
-occ:["Ծննդյան օր","Հոբելյան","Կորպորատիվ","Ընտանեկան տոն"],l_occ:"Առիթ",l_date:"Ամսաթիվ",l_guests:"Հյուրերի թիվը",l_hall:"Սրահ",l_name:"Ձեր անունը",
-ph_guests:"Հյուրերի թիվը",ph_name:"Ձեր անունը",anyHall:"Ցանկացած սրահ՝ խորհուրդ տվեք",send:"Ուղարկել WhatsApp-ով",hint:"Կպատասխանենք և կհաստատենք՝ արդյոք սրահն ազատ է։",
-pvNo:"ամսաթիվը ընտրված չէ",guests:"հյուր",msg:"Բարև ձեզ։ Ուզում եմ ամրագրել",
-foot:"բանկետային սրահներ Երևանում",foot2:"Հեռախոսը և հասցեն ճշտվում են"},
-en:{nav_book:"Book a date",nav_short:"Book",sub:"Six banquet halls in Yerevan for corporate evenings, anniversaries and birthdays. Hyur is Armenian for “guest”.",
-front:"Every hall is named after an Armenian toast. Choose yours — or let us choose for you.",
-h_intro:"The guest comes first",note:"In an Armenian home the guest gets the best seat at the table. We turned that rule into six halls, from an intimate dinner to a grand feast.",
-f1:"halls of different sizes",f2v:"Grill",f2:"kebabs and mushrooms over charcoal",f3v:"Table",f3:"cheeses, meats, herbs and salads",f4v:"Yerevan",f4:"address to be confirmed",
-cap_table:"A table laid for a large company.",alt_table:"A long banquet table, fully laid",
-giant:"Halls",halls_lead:"Six halls, six toasts. Open any of them to have a look.",
-toast:"Toast",cap:"Capacity",tbd:"to be confirmed",fits:"Best for",pick:"Choose this hall",
-tabs:["Cheese & meats","The grill","The feast"],kdesc:["Cheese and charcuterie boards with herbs and tomatoes — where the table begins.","Kebabs, mushrooms and potatoes from the charcoal, served on lavash.","One long table for the whole company — the way celebrations are done here."],
-h_kitchen:"The Armenian table",ask_menu:"Ask about the menu",
-h_gallery:"What it looks like",tiles:[["Cheese board","Kitchen","Cheese, herbs, tomatoes"],["Banquet table","The feast","One long table"],["Hall","Table setting","Ready for guests"],["Hall","By the window","Daylight"]],
-h_how:"How booking works",p_how:"From the first message to the first toast, with no extra calls.",
-slip:[["Today",[["Message on WhatsApp or call","1 message"],["Tell us the date and guest count","date, guests"]]],["Before the day",[["Choose your hall","6 halls"],["We build the menu","to your taste"]]]],fin:"The celebration is yours, the work is ours",
-h_inv:"Your invitation",p_inv:"Fill in the fields and the invitation writes itself. The button sends your request to us on WhatsApp.",
-occ:["Birthday","Anniversary","Corporate evening","Family celebration"],l_occ:"Occasion",l_date:"Date",l_guests:"Number of guests",l_hall:"Hall",l_name:"Your name",
-ph_guests:"Number of guests",ph_name:"Your name",anyHall:"Any hall — advise me",send:"Send on WhatsApp",hint:"We’ll reply and confirm whether the hall is free.",
-pvNo:"date not chosen",guests:"guests",msg:"Hello! I’d like to book",
-foot:"banquet halls in Yerevan",foot2:"Phone and address to be confirmed"}
+ru:{logo_sub:"БАНКЕТНЫЕ ЗАЛЫ",n1:"О нас",n2:"Залы",n3:"Кухня",n4:"Праздники",n5:"Контакты",book:"Забронировать",see:"Смотреть залы",
+h_ey:"Ереван · банкетные залы",h1:"Праздник,<br>который <em>запомнят</em>",h_sub:"Шесть залов для корпоративов, юбилеев и дней рождения. Армянская кухня, мангал на углях и гостеприимство, ради которого возвращаются.",
+s1:"залов",s2b:"Мангал",s2:"на углях",s3b:"Ереван",s3:"армянская кухня",script:"Добро пожаловать",
+b_date:"Дата",b_date_ph:"Выберите дату",b_guests:"Гости",b_guests_ph:"Сколько гостей",b_occ:"Повод",b_hall:"Зал",check:"Узнать о свободных датах",
+a_ey:"О нас",a_h:"Hyur — по-армянски <em>«гость»</em>",a_p:"В армянском доме гостю отдают лучшее место за столом. Мы сделали из этого правила шесть залов — от камерного ужина до большого застолья — и встречаем каждого так, как встречают дома.",
+fa1:"6 залов",fa1p:"под любое число гостей",fa2:"Мангал",fa2p:"шашлык и грибы на углях",fa3:"Армянский стол",fa3p:"сыры, мясо, зелень, салаты",fa4:"Забота",fa4p:"сервировка и обслуживание — на нас",
+alt_table:"Накрытый банкетный стол",alt_cheese:"Сырная и мясная тарелки",
+hl_ey:"Наши залы",hl_h:"Шесть залов — <em>шесть тостов</em>",hl_p:"Каждый зал назван в честь армянского тоста. Выберите тот, что подходит вашему празднику.",
+cap:"Вместимость уточняется",
+m_ey:"Кухня",m_h:"Армянский стол <em>и мангал</em>",m_p:"Щедро, как принято в армянском доме: закуски на весь стол и горячее прямо с углей.",
+dishes:[["Закуски","Сырное ассорти","Сыры, зелень, томаты"],["Закуски","Мясное ассорти","Суджук, бастурма, ветчина"],["С мангала","Шашлык и картофель","Мясо и картофель с углей"],["С мангала","Грибы на углях","Шампиньоны на лаваше"]],
+e_ey:"Праздники",e_h:"Для любого <em>повода</em>",e_p:"Корпоратив на всю команду или юбилей для близких — подберём зал, соберём меню и накроем стол.",
+occ:["Корпоратив","День рождения","Юбилей","Семейный праздник","Помолвка","Встреча друзей"],
+st_ey:"Бронирование",st_h:"Три шага <em>до праздника</em>",
+steps:[["Напишите нам","Дата, повод и сколько будет гостей — в WhatsApp или по телефону."],["Выберите зал и меню","Предложим подходящий зал и соберём стол под ваш вечер."],["Празднуйте","Сервировка, кухня и обслуживание — наша забота."]],
+c_ey:"Бронирование",c_h:"Соберите своё <em>приглашение</em>",c_p:"Заполните поля — справа появится приглашение, а заявка уйдёт нам в WhatsApp.",
+f_name:"Ваше имя",anyHall:"Любой зал",send:"Отправить заявку",inv_o:"ПРИГЛАШЕНИЕ",pvNo:"Дата на ваш выбор",guests:"гостей",pvDef:"Ваш праздник",msg:"Здравствуйте! Хочу забронировать",
+f_about:"Шесть банкетных залов в Ереване для корпоративов, юбилеев и дней рождения.",f_nav:"Навигация",f_contacts:"Контакты",f_addr:"Адрес уточняется",f_phone:"Телефон уточняется",f_hours:"Часы работы",f_hours_v:"Уточняются",f_city:"Ереван, Армения"},
+hy:{logo_sub:"ԲԱՆԿԵՏԱՅԻՆ ՍՐԱՀՆԵՐ",n1:"Մեր մասին",n2:"Սրահներ",n3:"Խոհանոց",n4:"Տոներ",n5:"Կապ",book:"Ամրագրել",see:"Դիտել սրահները",
+h_ey:"Երևան · բանկետային սրահներ",h1:"Տոն,<br>որը <em>կհիշվի</em>",h_sub:"Վեց սրահ կորպորատիվների, հոբելյանների և ծննդյան օրերի համար։ Հայկական խոհանոց, խորոված ածուխի վրա և հյուրընկալություն, որի համար վերադառնում են։",
+s1:"սրահ",s2b:"Խորոված",s2:"ածուխի վրա",s3b:"Երևան",s3:"հայկական խոհանոց",script:"Բարի գալուստ",
+b_date:"Ամսաթիվ",b_date_ph:"Ընտրեք ամսաթիվը",b_guests:"Հյուրեր",b_guests_ph:"Հյուրերի թիվը",b_occ:"Առիթ",b_hall:"Սրահ",check:"Իմանալ ազատ օրերը",
+a_ey:"Մեր մասին",a_h:"Hyur՝ <em>հյուր</em>",a_p:"Հայկական տանը հյուրին տալիս են սեղանի լավագույն տեղը։ Այդ կանոնից մենք ստեղծել ենք վեց սրահ՝ մտերմիկ ընթրիքից մինչև մեծ խնջույք, և ամեն մեկին դիմավորում ենք ինչպես տանը։",
+fa1:"6 սրահ",fa1p:"ցանկացած թվով հյուրերի համար",fa2:"Խորոված",fa2p:"միս և սունկ ածուխի վրա",fa3:"Հայկական սեղան",fa3p:"պանիր, միս, կանաչի, աղցաններ",fa4:"Հոգատարություն",fa4p:"սպասքը և սպասարկումը՝ մեզ վրա",
+alt_table:"Գցված բանկետային սեղան",alt_cheese:"Պանրի և մսի ափսեներ",
+hl_ey:"Մեր սրահները",hl_h:"Վեց սրահ՝ <em>վեց կենաց</em>",hl_p:"Յուրաքանչյուր սրահ կրում է հայկական կենացի անուն։ Ընտրեք ձեր տոնին համապատասխանը։",
+cap:"Տարողությունը ճշտվում է",
+m_ey:"Խոհանոց",m_h:"Հայկական սեղան <em>և խորոված</em>",m_p:"Առատ, ինչպես ընդունված է հայկական տանը՝ նախուտեստներ ամբողջ սեղանի համար և տաք ուտեստներ ուղիղ ածուխից։",
+dishes:[["Նախուտեստ","Պանրի տեսականի","Պանիր, կանաչի, լոլիկ"],["Նախուտեստ","Մսի տեսականի","Սուջուխ, բաստուրմա, խոզապուխտ"],["Խորոված","Խորոված և կարտոֆիլ","Միս և կարտոֆիլ ածուխի վրա"],["Խորոված","Սունկ ածուխի վրա","Շամպինիոններ լավաշի վրա"]],
+e_ey:"Տոներ",e_h:"Ցանկացած <em>առիթի</em> համար",e_p:"Կորպորատիվ ամբողջ թիմի համար կամ հոբելյան մտերիմների հետ՝ կընտրենք սրահը, կկազմենք մենյուն և կգցենք սեղանը։",
+occ:["Կորպորատիվ","Ծննդյան օր","Հոբելյան","Ընտանեկան տոն","Նշանդրեք","Ընկերների հանդիպում"],
+st_ey:"Ամրագրում",st_h:"Երեք քայլ <em>մինչև տոն</em>",
+steps:[["Գրեք մեզ","Ամսաթիվը, առիթը և հյուրերի թիվը՝ WhatsApp-ով կամ հեռախոսով։"],["Ընտրեք սրահն ու մենյուն","Կառաջարկենք հարմար սրահ և կկազմենք սեղանը ձեր երեկոյի համար։"],["Տոնեք","Սպասքը, խոհանոցը և սպասարկումը՝ մեր հոգսն է։"]],
+c_ey:"Ամրագրում",c_h:"Կազմեք ձեր <em>հրավերը</em>",c_p:"Լրացրեք դաշտերը՝ աջ կողմում կհայտնվի հրավերը, իսկ հայտը կուղարկվի մեզ WhatsApp-ով։",
+f_name:"Ձեր անունը",anyHall:"Ցանկացած սրահ",send:"Ուղարկել հայտը",inv_o:"ՀՐԱՎԵՐ",pvNo:"Ամսաթիվը՝ ձեր ընտրությամբ",guests:"հյուր",pvDef:"Ձեր տոնը",msg:"Բարև ձեզ։ Ուզում եմ ամրագրել",
+f_about:"Վեց բանկետային սրահ Երևանում՝ կորպորատիվների, հոբելյանների և ծննդյան օրերի համար։",f_nav:"Նավիգացիա",f_contacts:"Կապ",f_addr:"Հասցեն ճշտվում է",f_phone:"Հեռախոսը ճշտվում է",f_hours:"Աշխատանքային ժամեր",f_hours_v:"Ճշտվում են",f_city:"Երևան, Հայաստան"},
+en:{logo_sub:"BANQUET HALLS",n1:"About",n2:"Halls",n3:"Cuisine",n4:"Occasions",n5:"Contact",book:"Book now",see:"View the halls",
+h_ey:"Yerevan · banquet halls",h1:"Celebrations<br>worth <em>remembering</em>",h_sub:"Six halls for corporate evenings, anniversaries and birthdays. Armenian cuisine, a charcoal grill and the kind of hospitality people come back for.",
+s1:"halls",s2b:"Grill",s2:"over charcoal",s3b:"Yerevan",s3:"Armenian cuisine",script:"Welcome",
+b_date:"Date",b_date_ph:"Choose a date",b_guests:"Guests",b_guests_ph:"How many guests",b_occ:"Occasion",b_hall:"Hall",check:"Check available dates",
+a_ey:"About us",a_h:"Hyur is Armenian <em>for “guest”</em>",a_p:"In an Armenian home the guest gets the best seat at the table. We turned that rule into six halls, from an intimate dinner to a grand feast, and welcome everyone the way family is welcomed.",
+fa1:"6 halls",fa1p:"for any number of guests",fa2:"Charcoal grill",fa2p:"kebabs and mushrooms",fa3:"Armenian table",fa3p:"cheeses, meats, herbs, salads",fa4:"Care",fa4p:"table setting and service on us",
+alt_table:"A laid banquet table",alt_cheese:"Cheese and charcuterie boards",
+hl_ey:"Our halls",hl_h:"Six halls, <em>six toasts</em>",hl_p:"Every hall is named after an Armenian toast. Choose the one that suits your celebration.",
+cap:"Capacity to be confirmed",
+m_ey:"Cuisine",m_h:"The Armenian table <em>& grill</em>",m_p:"Generous, the way it is done in an Armenian home: starters for the whole table and hot dishes straight from the charcoal.",
+dishes:[["Starters","Cheese selection","Cheeses, herbs, tomatoes"],["Starters","Cured meats","Sujuk, basturma, ham"],["From the grill","Kebabs & potatoes","Meat and potatoes from the coals"],["From the grill","Grilled mushrooms","Champignons on lavash"]],
+e_ey:"Occasions",e_h:"For every <em>occasion</em>",e_p:"A corporate party for the whole team or an anniversary with your closest — we choose the hall, build the menu and lay the table.",
+occ:["Corporate event","Birthday","Anniversary","Family celebration","Engagement","Friends’ gathering"],
+st_ey:"Booking",st_h:"Three steps <em>to your celebration</em>",
+steps:[["Message us","The date, the occasion and the number of guests — on WhatsApp or by phone."],["Choose hall & menu","We suggest the right hall and build the table around your evening."],["Celebrate","Table setting, kitchen and service are on us."]],
+c_ey:"Booking",c_h:"Create your <em>invitation</em>",c_p:"Fill in the fields — your invitation appears on the right, and the request goes to us on WhatsApp.",
+f_name:"Your name",anyHall:"Any hall",send:"Send request",inv_o:"INVITATION",pvNo:"Date of your choice",guests:"guests",pvDef:"Your celebration",msg:"Hello! I’d like to book",
+f_about:"Six banquet halls in Yerevan for corporate events, anniversaries and birthdays.",f_nav:"Navigation",f_contacts:"Contacts",f_addr:"Address to be confirmed",f_phone:"Phone to be confirmed",f_hours:"Opening hours",f_hours_v:"To be confirmed",f_city:"Yerevan, Armenia"}
 };
-/* залы: армянское имя, латиница, рус., тост, для чего, фото */
 const H=[
-["Հաց","Hats","Хац",{ru:"За хлеб на столе",hy:"Սեղանի հացի կենացը",en:"To bread on the table"},{ru:"корпоративов",hy:"կորպորատիվներ",en:"corporate dinners"},"img/4.jpg"],
-["Սեր","Ser","Сер",{ru:"За любовь",hy:"Սիրո կենացը",en:"To love"},{ru:"помолвок и годовщин",hy:"նշանդրեքներ և տարեդարձեր",en:"engagements and anniversaries"},"img/5.jpg"],
-["Տուն","Tun","Тун",{ru:"За дом и родных",hy:"Տան և հարազատների կենացը",en:"To home and family"},{ru:"семейных праздников",hy:"ընտանեկան տոներ",en:"family celebrations"},"img/2.jpg"],
-["Արև","Arev","Арев",{ru:"За мирное небо",hy:"Արևի և խաղաղ երկնքի կենացը",en:"To peaceful skies"},{ru:"дней рождения",hy:"ծննդյան օրեր",en:"birthdays"},"img/4.jpg"],
-["Երգ","Erg","Эрг",{ru:"За песню и радость",hy:"Երգի և ուրախության կենացը",en:"To song and joy"},{ru:"больших застолий",hy:"մեծ խնջույքներ",en:"large feasts"},"img/5.jpg"],
-["Կյանք","Kyank","Кянк",{ru:"За жизнь",hy:"Կյանքի կենացը",en:"To life"},{ru:"юбилеев",hy:"հոբելյաններ",en:"milestone birthdays"},"img/2.jpg"]];
-const FC=["--f1","--f2","--f3","--f4","--f5","--f6"];
-let L="ru",kTab=0;
-const $=s=>document.querySelector(s);
-const nm=(h,l)=>l=="ru"?h[2]:h[1];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.15});
+["Հաց","Hats","Хац",{ru:"За хлеб на столе",hy:"Սեղանի հացի կենացը",en:"To bread on the table"},"img/4.jpg"],
+["Սեր","Ser","Сер",{ru:"За любовь",hy:"Սիրո կենացը",en:"To love"},"img/5.jpg"],
+["Տուն","Tun","Тун",{ru:"За дом и родных",hy:"Տան և հարազատների կենացը",en:"To home and family"},"img/2.jpg"],
+["Արև","Arev","Арев",{ru:"За мирное небо",hy:"Խաղաղ երկնքի կենացը",en:"To peaceful skies"},"img/4.jpg"],
+["Երգ","Erg","Эрг",{ru:"За песню и радость",hy:"Երգի և ուրախության կենացը",en:"To song and joy"},"img/5.jpg"],
+["Կյանք","Kyank","Кянк",{ru:"За жизнь",hy:"Կյանքի կենացը",en:"To life"},"img/2.jpg"]];
+const DI=[["img/1.jpg","35% 72%"],["img/1.jpg","20% 18%"],["img/3.jpg","75% 62%"],["img/3.jpg","18% 28%"]];
+const OI=['<path d="M3 21h18M5 21V8h14v13M9 8V4h6v4"/>','<path d="M12 3v4M8 21h8M6 11h12v4a6 6 0 01-12 0z"/>','<path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/>','<path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6"/>','<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>','<path d="M8 3v7a4 4 0 008 0V3M12 14v7M8 21h8"/>'];
+let L='ru';const $=s=>document.querySelector(s);const nm=(h,l)=>l=='ru'?h[2]:h[1];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.12});
+function dateInput(el){el.type=el.value?'date':'text';el.onfocus=()=>{el.type='date';try{el.showPicker()}catch(e){}};el.onblur=()=>{if(!el.value)el.type='text'}}
 function render(l){
   L=l;document.documentElement.lang=l;try{localStorage.hyurLang=l}catch(e){}
-  const t=T[l],mob=innerWidth<860;
-  document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(typeof v=="string")e.textContent=v});
-  document.querySelectorAll('[data-alt]').forEach(e=>e.alt=t[e.dataset.alt]);
-  document.querySelectorAll('.lang button').forEach(b=>{b.classList.toggle('on',b.dataset.l==l);b.setAttribute('aria-pressed',b.dataset.l==l)});
-  $('#fGuests').placeholder=t.ph_guests;$('#fName').placeholder=t.ph_name;
+  const t=T[l];
   document.title={ru:"Hyur — банкетные залы в Ереване",hy:"Hyur — բանկետային սրահներ Երևանում",en:"Hyur — banquet halls in Yerevan"}[l];
-  const fd=$('#fDate');fd.placeholder=t.l_date;if(!fd.value)fd.type='text';
-  fd.onfocus=()=>{fd.type='date';try{fd.showPicker()}catch(e){}};fd.onblur=()=>{if(!fd.value)fd.type='text'};
-  $('#kimg').alt=t.tabs[kTab];
-  const n=H.length,off=mob?30:40,pos=mob?[3,36,68,3,36,68]:[2,18,34,50,66,4];
-  $('#stack').innerHTML=H.map((h,i)=>{const front=i==n-1;return `<a class="fold${front?' front':''}" href="${front?'#halls':'#hall-'+i}" style="top:${(mob&&i<3?0:mob?off*1.2:0)+(mob?(i%3)*off*0+(i>=3?off*1.2:0):i*off)}px;z-index:${i+1};background:var(${FC[i]})">
-   <span class="tab" style="left:${pos[i]}%;background:var(${FC[i]})">${h[0]} <small>${nm(h,l)}</small></span>
-   ${front?`<span class="body"><span><b style="display:block;font-size:var(--step-lead);margin-bottom:6px">${h[3][l]}</b><span style="display:block;max-width:36ch">${t.front}</span></span><span class="btn" role="button" tabindex="0" data-go>${t.nav_book}</span></span>`:'<span class="body"></span>'}</a>`}).join('');
-  if(mob)document.querySelectorAll('.fold').forEach((f,i)=>f.style.top=(i<3?i*off*.0+(i*14):(off*1.3+(i-3)*14))+'px');
-  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{e.preventDefault();$('#invite').scrollIntoView({behavior:'smooth'})});
-  $('#bars').innerHTML=H.map((h,i)=>`<details id="hall-${i}"${i==0?' open':''}><summary><span class="hy">${h[0]}</span><span class="nm">${nm(h,l)}</span><span class="ts">— ${h[3][l]}</span></summary>
-   <div class="panel"><img src="${h[5]}" width="400" height="500" alt="${nm(h,l)}" loading="lazy"><dl>
-   <div><dt>${t.toast}</dt><dd>${h[3][l]}</dd></div><div><dt>${t.cap}</dt><dd>${t.tbd}</dd></div><div><dt>${t.fits}</dt><dd>${h[4][l]}</dd></div>
-   <a class="btn" href="#invite" data-pick="${i}">${t.pick}</a></dl></div></details>`).join('');
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[e.dataset.i]);
+  document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=t[e.dataset.h]);
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t[e.dataset.ph]);
+  document.querySelectorAll('[data-alt]').forEach(e=>e.alt=t[e.dataset.alt]);
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));
+  ['#bDate','#fDate'].forEach(s=>dateInput($(s)));
+  const occ=t.occ.map((x,i)=>`<option value="${i}">${x}</option>`).join(''),halls=`<option value="">${t.anyHall}</option>`+H.map((h,i)=>`<option value="${i}">${h[0]} · ${nm(h,l)}</option>`).join('');
+  ['#bOcc','#fOcc'].forEach(s=>{const v=$(s).value;$(s).innerHTML=occ;if(v)$(s).value=v});
+  ['#bHall','#fHall'].forEach(s=>{const v=$(s).value;$(s).innerHTML=halls;if(v)$(s).value=v});
+  $('#rail').innerHTML=H.map((h,i)=>`<article class="hall"><div class="im"><img class="warm" src="${h[4]}" alt="${nm(h,l)}" loading="lazy"><span class="gl">${h[0]}</span></div><div class="tx"><h3 class="serif">${nm(h,l)}</h3><div class="t">${h[3][l]}</div><div class="meta"><span>${t.cap}</span><a href="#contact" data-pick="${i}" aria-label="${t.book}"><svg width="18" height="18"><use href="#arr"/></svg></a></div></div></article>`).join('');
   document.querySelectorAll('[data-pick]').forEach(a=>a.onclick=()=>{$('#fHall').value=a.dataset.pick;upd()});
-  $('#ktabs').innerHTML=t.tabs.map((x,i)=>`<button role="tab" aria-selected="${i==kTab}" data-k="${i}">${x}</button>`).join('');
-  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{kTab=+b.dataset.k;kitchen()});kitchen();
-  const IM=["img/1.jpg","img/2.jpg","img/4.jpg","img/5.jpg"];
-  $('#tiles').innerHTML=t.tiles.map((x,i)=>`<figure class="tile"><img src="${IM[i]}" width="800" height="1000" alt="${x[0]}" loading="lazy"><figcaption class="strip"><b>${x[0]}</b><span><span>${x[1]}</span><span>${x[2]}</span></span></figcaption></figure>`).join('');
-  $('#slip').innerHTML=t.slip.map(g=>`<div class="hd">${g[0]}</div>`+g[1].map(r=>`<div class="row"><span>${r[0]}</span><i></i><span>${r[1]}</span></div>`).join('')).join('')+`<div class="fin">${t.fin}</div>`;
-  const so=$('#fOcc').value,sh=$('#fHall').value;
-  $('#fOcc').innerHTML=t.occ.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
-  $('#fHall').innerHTML=`<option value="">${t.anyHall}</option>`+H.map((h,i)=>`<option value="${i}">${h[0]} · ${nm(h,l)} — ${h[3][l]}</option>`).join('');
-  if(so)$('#fOcc').value=so;if(sh)$('#fHall').value=sh;
-  upd();fit();
+  $('#dishes').innerHTML=t.dishes.map((d,i)=>`<article class="dish rv d${i%4}"><div class="im"><img class="warm" src="${DI[i][0]}" style="object-position:${DI[i][1]};transform-origin:${DI[i][1]}" alt="${d[1]}" loading="lazy"></div><div class="tx"><small>${d[0]}</small><h3 class="serif">${d[1]}</h3><p>${d[2]}</p></div></article>`).join('');
+  $('#chips').innerHTML=t.occ.map((o,i)=>`<span class="chip"><svg class="ic" viewBox="0 0 24 24">${OI[i]}</svg>${o}</span>`).join('');
+  $('#steps').innerHTML=t.steps.map((s,i)=>`<div class="step rv d${i}"><div class="n">0${i+1}</div><h3 class="serif">${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+  upd();
   document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 }
-function kitchen(){const im=$('#kimg');im.style.opacity=0;setTimeout(()=>{im.src=["img/1.jpg","img/3.jpg","img/2.jpg"][kTab];im.alt=T[L].tabs[kTab];im.style.opacity=1},200);
-  $('#kdesc').textContent=T[L].kdesc[kTab];document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.k==kTab))}
-function fitEl(g){g.style.fontSize='100px';const w=g.parentElement.clientWidth-(g.id=='fbig'?0:0);g.style.fontSize=Math.floor(100*w/g.scrollWidth)+'px'}
-function fit(){fitEl($('#giant'));fitEl($('#fbig'))}
-function upd(){
-  const t=T[L],o=t.occ[$('#fOcc').value||0],d=$('#fDate').value,gn=$('#fGuests').value,hi=$('#fHall').value,nmv=$('#fName').value.trim();
-  const ds=d?new Date(d+'T12:00').toLocaleDateString(L=='hy'?'hy-AM':L,{day:'numeric',month:'long',year:'numeric'}):t.pvNo;
-  $('#pvHall').textContent=hi!==''?'· '+H[hi][0]+' '+nm(H[hi],L):'';
-  $('#pvMain').textContent=(nmv?nmv+' — ':'')+o;
-  $('#pvSub').textContent=[ds,gn?gn+' '+t.guests:'',hi!==''?H[hi][3][L]:''].filter(Boolean).join(' · ');
-}
-['fOcc','fDate','fGuests','fHall','fName'].forEach(id=>$('#'+id).addEventListener('input',upd));
-$('#form').onsubmit=e=>{e.preventDefault();const t=T[L];
-  const txt=`${t.msg}: ${$('#pvMain').textContent}. ${$('#pvSub').textContent}${$('#pvHall').textContent?' '+$('#pvHall').textContent:''}`;
-  /* TODO: номер WhatsApp заведения: https://wa.me/374XXXXXXXX?text= */
-  open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')};
+function fmt(d){return d?new Date(d+'T12:00').toLocaleDateString(L=='hy'?'hy-AM':L,{day:'numeric',month:'long',year:'numeric'}):''}
+function upd(){const t=T[L],n=$('#fName').value.trim(),o=t.occ[$('#fOcc').value||0],d=$('#fDate').value,g=$('#fGuests').value,h=$('#fHall').value;
+  $('#pv1').textContent=n||t.pvDef;$('#pv2').textContent=[o,fmt(d)||t.pvNo,g?g+' '+t.guests:''].filter(Boolean).join(' · ');
+  $('#pv3').textContent=h!==''?H[h][0]+' · '+H[h][3][L]:'Hyur · Հյուր'}
+['fName','fOcc','fDate','fGuests','fHall'].forEach(id=>$('#'+id).addEventListener('input',upd));
+function wa(txt){/* TODO: номер заведения: https://wa.me/374XXXXXXXX?text= */open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}
+$('#form').onsubmit=e=>{e.preventDefault();wa(`${T[L].msg}: ${$('#pv1').textContent}. ${$('#pv2').textContent}. ${$('#pv3').textContent}`)};
+$('#bar').onsubmit=e=>{e.preventDefault();const t=T[L],h=$('#bHall').value;wa(`${t.msg}: ${t.occ[$('#bOcc').value||0]}. ${fmt($('#bDate').value)||t.pvNo}. ${$('#bGuests').value?$('#bGuests').value+' '+t.guests:''} ${h!==''?'· '+nm(H[h],L):''}`)};
+$('#prev').onclick=()=>$('#rail').scrollBy({left:-380,behavior:'smooth'});$('#next').onclick=()=>$('#rail').scrollBy({left:380,behavior:'smooth'});
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>render(b.dataset.l));
-let st;try{st=localStorage.hyurLang}catch(e){}
-render(st||'ru');
-let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth==rw)return;rw=innerWidth;clearTimeout(window._r);window._r=setTimeout(()=>render(L),150)});
-if(document.fonts)document.fonts.ready.then(fit);
+addEventListener('scroll',()=>$('#hd').classList.toggle('s',scrollY>30),{passive:true});
+let st;try{st=localStorage.hyurLang}catch(e){}render(st||'ru');
 </script>
 </body>
 </html>
