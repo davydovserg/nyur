@@ -62,12 +62,18 @@ header .btn{height:44px;padding:0 20px;font-size:14px}
 @keyframes kb{to{transform:scale(1)}}
 .hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,11,10,.97) 0%,rgba(26,11,10,.92) 34%,rgba(26,11,10,.6) 50%,rgba(26,11,10,.12) 68%,rgba(26,11,10,.25) 100%),linear-gradient(0deg,rgba(26,11,10,.9),transparent 35%)}
 .hero .in{position:relative;width:100%;padding-top:120px;padding-bottom:150px}
-.hero h1{font-size:clamp(48px,6.6vw,96px);line-height:1.02;margin:18px 0 22px;max-width:11ch}
+.hero h1{font-size:clamp(50px,7vw,112px);line-height:1;margin:22px 0 26px;max-width:none;letter-spacing:-.015em}
 html[lang=hy] .hero h1{font-size:clamp(38px,4.8vw,70px);line-height:1.15;max-width:14ch}
 .hero h1 em{font-style:italic;color:var(--gold2)}
-.hero p.sub{font-size:19px;max-width:42ch;color:#F3E9DC;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.hero p.sub{font-size:19px;max-width:48ch;color:#F3E9DC;text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .hero h1{text-shadow:0 2px 24px rgba(0,0,0,.45)}
 .hero .bt{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.sig{display:flex;align-items:center;gap:14px;margin-top:52px;font:500 22px 'Noto Serif Armenian',serif;color:var(--gold2)}
+.sig i{width:56px;height:1px;background:var(--gold)}
+.sig span{color:rgba(226,197,144,.5)}
+.sig em{font:italic 22px 'Cormorant Garamond','Noto Serif Armenian',serif;color:var(--light);white-space:nowrap}
+@media(max-width:640px){.sig{margin-top:34px;font-size:18px;gap:10px}.sig i{width:28px}.sig em{font-size:18px}}
+html[lang=hy] .sig em{font-style:normal;font-size:18px}
 .stats{display:flex;gap:38px;margin-top:48px}
 .stats div{padding-left:16px;border-left:1px solid rgba(205,168,104,.45)}
 .stats b{display:block;font:500 32px/1 'Cormorant Garamond','Noto Serif Armenian',serif;color:var(--gold2)}
@@ -244,7 +250,7 @@ footer .bot{display:flex;justify-content:space-between;margin-top:56px;padding-t
     <h1 class="serif" data-h="h1"></h1>
     <p class="sub" data-i="h_sub"></p>
     <div class="bt"><a class="btn gold" href="#contact"><span data-i="book"></span><svg><use href="#arr"/></svg></a><a class="btn line" href="#halls"><span data-i="see"></span></a></div>
-    <div class="stats"><div><b>6</b><span data-i="s1"></span></div><div><b data-i="s2b"></b><span data-i="s2"></span></div><div><b data-i="s3b"></b><span data-i="s3"></span></div></div>
+    <div class="sig"><i></i>Հյուր <span>—</span> <em data-i="sig"></em></div>
   </div>
   <div class="script"><span data-i="script"></span><small>Հյուր · Hyur</small></div>
 </section>
@@ -337,7 +343,7 @@ footer .bot{display:flex;justify-content:space-between;margin-top:56px;padding-t
 <script>
 const T={
 ru:{logo_sub:"БАНКЕТНЫЕ ЗАЛЫ",n1:"О нас",n2:"Залы",n3:"Кухня",n4:"Праздники",n5:"Контакты",book:"Забронировать",see:"Смотреть залы",
-h_ey:"Ереван · банкетные залы",h1:"Праздник,<br>который <em>запомнят</em>",h_sub:"Шесть залов для корпоративов, юбилеев и дней рождения. Армянская кухня, мангал на углях и гостеприимство, ради которого возвращаются.",
+h_ey:"Ереван · банкетные залы",sig:"по-армянски «гость»",h1:"Здесь вы —<br>наш <em>гость</em>",h_sub:"Шесть банкетных залов в Ереване. Армянский стол, мангал на углях и праздник, который мы берём на себя.",
 s1:"залов",s2b:"Мангал",s2:"на углях",s3b:"Ереван",s3:"армянская кухня",script:"Добро пожаловать",
 b_date:"Дата",b_date_ph:"Выберите дату",b_guests:"Гости",b_guests_ph:"Сколько гостей",b_occ:"Повод",b_hall:"Зал",check:"Узнать о свободных датах",
 a_ey:"О нас",a_h:"Hyur — по‑армянски <em>«гость»</em>",a_p:"В армянском доме гостю отдают лучшее место за столом. Мы сделали из этого правила шесть залов — от камерного ужина до большого застолья — и встречаем каждого так, как встречают дома.",
@@ -355,7 +361,7 @@ c_ey:"Бронирование",c_h:"Соберите своё <em>пригла�
 f_name:"Ваше имя",anyHall:"Любой зал",send:"Отправить заявку",inv_o:"ПРИГЛАШЕНИЕ",pvNo:"Дата на ваш выбор",guests:"гостей",pvDef:"Ваш праздник",msg:"Здравствуйте! Хочу забронировать",
 f_about:"Шесть банкетных залов в Ереване для корпоративов, юбилеев и дней рождения.",f_nav:"Навигация",f_contacts:"Контакты",f_addr:"Адрес уточняется",f_phone:"Телефон уточняется",f_hours:"Часы работы",f_hours_v:"Уточняются",f_city:"Ереван, Армения"},
 hy:{logo_sub:"ԲԱՆԿԵՏԱՅԻՆ ՍՐԱՀՆԵՐ",n1:"Մեր մասին",n2:"Սրահներ",n3:"Խոհանոց",n4:"Տոներ",n5:"Կապ",book:"Ամրագրել",see:"Դիտել սրահները",
-h_ey:"Երևան · բանկետային սրահներ",h1:"Տոն,<br>որը <em>կհիշվի</em>",h_sub:"Վեց սրահ կորպորատիվների, հոբելյանների և ծննդյան օրերի համար։ Հայկական խոհանոց, խորոված ածուխի վրա և հյուրընկալություն, որի համար վերադառնում են։",
+h_ey:"Երևան · բանկետային սրահներ",sig:"ամեն հյուր՝ ընտանիքի անդամ",h1:"Այստեղ դուք<br>մեր <em>հյուրն</em> եք",h_sub:"Վեց բանկետային սրահ Երևանում։ Հայկական սեղան, խորոված ածուխի վրա և տոն, որի մասին մենք ենք հոգում։",
 s1:"սրահ",s2b:"Խորոված",s2:"ածուխի վրա",s3b:"Երևան",s3:"հայկական խոհանոց",script:"Բարի գալուստ",
 b_date:"Ամսաթիվ",b_date_ph:"Ընտրեք ամսաթիվը",b_guests:"Հյուրեր",b_guests_ph:"Հյուրերի թիվը",b_occ:"Առիթ",b_hall:"Սրահ",check:"Իմանալ ազատ օրերը",
 a_ey:"Մեր մասին",a_h:"Hyur՝ <em>հյուր</em>",a_p:"Հայկական տանը հյուրին տալիս են սեղանի լավագույն տեղը։ Այդ կանոնից մենք ստեղծել ենք վեց սրահ՝ մտերմիկ ընթրիքից մինչև մեծ խնջույք, և ամեն մեկին դիմավորում ենք ինչպես տանը։",
@@ -373,7 +379,7 @@ c_ey:"Ամրագրում",c_h:"Կազմեք ձեր <em>հրավերը</em>",c_p:
 f_name:"Ձեր անունը",anyHall:"Ցանկացած սրահ",send:"Ուղարկել հայտը",inv_o:"ՀՐԱՎԵՐ",pvNo:"Ամսաթիվը՝ ձեր ընտրությամբ",guests:"հյուր",pvDef:"Ձեր տոնը",msg:"Բարև ձեզ։ Ուզում եմ ամրագրել",
 f_about:"Վեց բանկետային սրահ Երևանում՝ կորպորատիվների, հոբելյանների և ծննդյան օրերի համար։",f_nav:"Նավիգացիա",f_contacts:"Կապ",f_addr:"Հասցեն ճշտվում է",f_phone:"Հեռախոսը ճշտվում է",f_hours:"Աշխատանքային ժամեր",f_hours_v:"Ճշտվում են",f_city:"Երևան, Հայաստան"},
 en:{logo_sub:"BANQUET HALLS",n1:"About",n2:"Halls",n3:"Cuisine",n4:"Occasions",n5:"Contact",book:"Book now",see:"View the halls",
-h_ey:"Yerevan · banquet halls",h1:"Celebrations<br>worth <em>remembering</em>",h_sub:"Six halls for corporate evenings, anniversaries and birthdays. Armenian cuisine, a charcoal grill and the kind of hospitality people come back for.",
+h_ey:"Yerevan · banquet halls",sig:"Armenian for “guest”",h1:"Here, you are<br>our <em>guest</em>",h_sub:"Six banquet halls in Yerevan. An Armenian table, a charcoal grill and a celebration we take care of.",
 s1:"halls",s2b:"Grill",s2:"over charcoal",s3b:"Yerevan",s3:"Armenian cuisine",script:"Welcome",
 b_date:"Date",b_date_ph:"Choose a date",b_guests:"Guests",b_guests_ph:"How many guests",b_occ:"Occasion",b_hall:"Hall",check:"Check available dates",
 a_ey:"About us",a_h:"Hyur is Armenian <em>for “guest”</em>",a_p:"In an Armenian home the guest gets the best seat at the table. We turned that rule into six halls, from an intimate dinner to a grand feast, and welcome everyone the way family is welcomed.",
