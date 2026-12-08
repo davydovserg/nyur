@@ -12,7 +12,7 @@
 :root{
   --choc:#21100F;--choc2:#2E1716;--wine:#5C1726;--wine2:#7A2232;
   --gold:#CDA868;--gold2:#E2C590;--cream:#F7F0E6;--cream2:#EFE4D4;
-  --ink:#2A1614;--mute:#7A615A;--light:#F7EEE3;--lmute:rgba(247,238,227,.72);
+  --ink:#2A1614;--mute:#7A615A;--light:#F7EEE3;--lmute:rgba(247,238,227,.86);
   --r:22px;--ease:cubic-bezier(.2,.7,.2,1);
   --m:clamp(18px,4vw,64px);
 }
@@ -49,7 +49,7 @@ header.s .in{height:68px}
 .logo svg{width:38px;height:38px}
 .logo b{display:block;font:600 24px/1 'Cormorant Garamond',serif;letter-spacing:.14em}
 .logo small{display:block;font-size:10px;letter-spacing:.3em;color:var(--lmute);margin-top:3px}
-nav.links{display:flex;gap:30px;font-size:14px;color:var(--lmute)}
+nav.links{display:flex;gap:30px;font-size:15px;font-weight:500;color:#F7EEE3}
 nav.links a:hover{color:var(--gold2)}
 .hr{display:flex;align-items:center;gap:14px}
 .lang{display:flex;border:1px solid rgba(247,238,227,.25);border-radius:999px;padding:3px}
@@ -58,20 +58,21 @@ nav.links a:hover{color:var(--gold2)}
 header .btn{height:44px;padding:0 20px;font-size:14px}
 .hero{position:relative;min-height:100svh;color:var(--light);display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:var(--choc)}
 .hero .ph{position:absolute;inset:0}
-.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform:scale(1.08);animation:kb 16s ease-out forwards}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:100% 50%;transform:scale(1.08);transform-origin:right center;animation:kb 16s ease-out forwards}
 @keyframes kb{to{transform:scale(1)}}
-.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,11,10,.94) 0%,rgba(26,11,10,.82) 32%,rgba(26,11,10,.25) 62%,rgba(26,11,10,.35) 100%),linear-gradient(0deg,rgba(26,11,10,.9),transparent 35%)}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,11,10,.97) 0%,rgba(26,11,10,.92) 34%,rgba(26,11,10,.6) 50%,rgba(26,11,10,.12) 68%,rgba(26,11,10,.25) 100%),linear-gradient(0deg,rgba(26,11,10,.9),transparent 35%)}
 .hero .in{position:relative;width:100%;padding-top:120px;padding-bottom:150px}
 .hero h1{font-size:clamp(48px,6.6vw,96px);line-height:1.02;margin:18px 0 22px;max-width:11ch}
 html[lang=hy] .hero h1{font-size:clamp(38px,4.8vw,70px);line-height:1.15;max-width:14ch}
 .hero h1 em{font-style:italic;color:var(--gold2)}
-.hero p.sub{font-size:18px;max-width:44ch;color:var(--lmute)}
+.hero p.sub{font-size:19px;max-width:42ch;color:#F3E9DC;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.hero h1{text-shadow:0 2px 24px rgba(0,0,0,.45)}
 .hero .bt{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
 .stats{display:flex;gap:38px;margin-top:48px}
 .stats div{padding-left:16px;border-left:1px solid rgba(205,168,104,.45)}
 .stats b{display:block;font:500 32px/1 'Cormorant Garamond','Noto Serif Armenian',serif;color:var(--gold2)}
-.stats span{font-size:13px;color:var(--lmute)}
-.script{position:absolute;right:var(--m);bottom:170px;font:italic 400 clamp(28px,3vw,44px)/1.1 'Cormorant Garamond','Noto Serif Armenian',serif;color:var(--gold2);text-align:right;opacity:.9}
+.stats span{font-size:14px;color:var(--lmute)}
+.script{display:none;position:absolute;right:var(--m);bottom:170px;font:italic 400 clamp(28px,3vw,44px)/1.1 'Cormorant Garamond','Noto Serif Armenian',serif;color:var(--gold2);text-align:right;opacity:.9}
 .script small{display:block;font:400 16px 'Noto Serif Armenian',serif;letter-spacing:.25em;margin-top:10px;font-style:normal}
 .book{position:relative;z-index:5;margin-top:-64px}
 .bar{background:#FFFBF5;border-radius:var(--r);box-shadow:0 30px 60px -30px rgba(40,15,10,.45);display:grid;grid-template-columns:1.1fr 1fr 1fr 1.1fr auto;align-items:center;padding:14px 14px 14px 10px}
@@ -236,7 +237,7 @@ footer .bot{display:flex;justify-content:space-between;margin-top:56px;padding-t
 </div></header>
 
 <section class="hero" id="top">
-  <div class="ph"><img src="img/gen/hero.jpg" alt="" width="1920" height="1088" style="object-position:62% center"></div>
+  <div class="ph"><img src="img/gen/hero.jpg" alt="" width="1920" height="1088"></div>
   <div class="in">
     <div class="ey" data-i="h_ey"></div>
     <h1 class="serif" data-h="h1"></h1>
@@ -391,9 +392,9 @@ const H=[
 ["Հաց","Hats","Хац",{ru:"За хлеб на столе",hy:"Սեղանի հացի կենացը",en:"To bread on the table"},"img/4.jpg"],
 ["Սեր","Ser","Сер",{ru:"За любовь",hy:"Սիրո կենացը",en:"To love"},"img/5.jpg"],
 ["Տուն","Tun","Тун",{ru:"За дом и родных",hy:"Տան և հարազատների կենացը",en:"To home and family"},"img/gen/table.jpg"],
-["Արև","Arev","Арев",{ru:"За мирное небо",hy:"Խաղաղ երկնքի կենացը",en:"To peaceful skies"},"img/gen/hall.jpg"],
+["Արև","Arev","Арев",{ru:"За мирное небо",hy:"Խաղաղ երկնքի կենացը",en:"To peaceful skies"},"img/4.jpg"],
 ["Երգ","Erg","Эрг",{ru:"За песню и радость",hy:"Երգի և ուրախության կենացը",en:"To song and joy"},"img/5.jpg"],
-["Կյանք","Kyank","Кянк",{ru:"За жизнь",hy:"Կյանքի կենացը",en:"To life"},"img/gen/hall.jpg"]];
+["Կյանք","Kyank","Кянк",{ru:"За жизнь",hy:"Կյանքի կենացը",en:"To life"},"img/4.jpg"]];
 const DI=[["img/1.jpg","35% 72%"],["img/1.jpg","20% 18%"],["img/3.jpg","75% 62%"],["img/3.jpg","18% 28%"]];
 const OI=['<path d="M3 21h18M5 21V8h14v13M9 8V4h6v4"/>','<path d="M12 3v4M8 21h8M6 11h12v4a6 6 0 01-12 0z"/>','<path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/>','<path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6"/>','<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>','<path d="M8 3v7a4 4 0 008 0V3M12 14v7M8 21h8"/>'];
 let L='ru';const $=s=>document.querySelector(s);const nm=(h,l)=>l=='ru'?h[2]:h[1];
