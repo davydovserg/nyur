@@ -186,6 +186,7 @@ footer .bot{display:flex;justify-content:space-between;margin-top:56px;padding-t
   .steps{grid-template-columns:1fr}
   footer .g{grid-template-columns:1fr 1fr}
   .script{display:none}
+  .hero .ph::after{background:linear-gradient(90deg,rgba(26,11,10,.95) 0%,rgba(26,11,10,.86) 50%,rgba(26,11,10,.45) 80%,rgba(26,11,10,.4) 100%),linear-gradient(0deg,rgba(26,11,10,.9),transparent 35%)}
 }
 @media(max-width:640px){
   header .in{height:68px}
@@ -235,7 +236,7 @@ footer .bot{display:flex;justify-content:space-between;margin-top:56px;padding-t
 </div></header>
 
 <section class="hero" id="top">
-  <div class="ph"><img class="warm" src="img/3.jpg" alt="" width="960" height="1280"></div>
+  <div class="ph"><img src="img/gen/hero.jpg" alt="" width="1920" height="1088" style="object-position:62% center"></div>
   <div class="in">
     <div class="ey" data-i="h_ey"></div>
     <h1 class="serif" data-h="h1"></h1>
@@ -257,7 +258,7 @@ footer .bot{display:flex;justify-content:space-between;margin-top:56px;padding-t
 </div>
 
 <section class="about pad" id="about"><div class="in g">
-  <div class="pics rv"><img class="a warm" src="img/2.jpg" alt="" data-alt="alt_table" loading="lazy"><img class="b warm" src="img/1.jpg" alt="" data-alt="alt_cheese" loading="lazy"></div>
+  <div class="pics rv"><img class="a" src="img/gen/table.jpg" alt="" data-alt="alt_table" loading="lazy"><img class="b warm" src="img/1.jpg" alt="" data-alt="alt_cheese" loading="lazy"></div>
   <div>
     <div class="ey rv" data-i="a_ey"></div>
     <h2 class="h2 serif rv d1" data-h="a_h"></h2>
@@ -286,7 +287,7 @@ footer .bot{display:flex;justify-content:space-between;margin-top:56px;padding-t
 </div></section>
 
 <section class="events" id="events"><div class="g">
-  <div class="ph"><img class="warm" src="img/2.jpg" alt="" data-alt="alt_table" loading="lazy" style="object-position:center 65%"></div>
+  <div class="ph"><img src="img/gen/table.jpg" alt="" data-alt="alt_table" loading="lazy" style="object-position:center 55%"></div>
   <div class="tx">
     <div class="ey rv" data-i="e_ey" style="color:var(--gold2)"></div>
     <h2 class="h2 serif rv d1" data-h="e_h"></h2>
@@ -389,10 +390,10 @@ f_about:"Six banquet halls in Yerevan for corporate events, anniversaries and bi
 const H=[
 ["Հաց","Hats","Хац",{ru:"За хлеб на столе",hy:"Սեղանի հացի կենացը",en:"To bread on the table"},"img/4.jpg"],
 ["Սեր","Ser","Сер",{ru:"За любовь",hy:"Սիրո կենացը",en:"To love"},"img/5.jpg"],
-["Տուն","Tun","Тун",{ru:"За дом и родных",hy:"Տան և հարազատների կենացը",en:"To home and family"},"img/2.jpg"],
-["Արև","Arev","Арев",{ru:"За мирное небо",hy:"Խաղաղ երկնքի կենացը",en:"To peaceful skies"},"img/4.jpg"],
+["Տուն","Tun","Тун",{ru:"За дом и родных",hy:"Տան և հարազատների կենացը",en:"To home and family"},"img/gen/table.jpg"],
+["Արև","Arev","Арев",{ru:"За мирное небо",hy:"Խաղաղ երկնքի կենացը",en:"To peaceful skies"},"img/gen/hall.jpg"],
 ["Երգ","Erg","Эрг",{ru:"За песню и радость",hy:"Երգի և ուրախության կենացը",en:"To song and joy"},"img/5.jpg"],
-["Կյանք","Kyank","Кянк",{ru:"За жизнь",hy:"Կյանքի կենացը",en:"To life"},"img/2.jpg"]];
+["Կյանք","Kyank","Кянк",{ru:"За жизнь",hy:"Կյանքի կենացը",en:"To life"},"img/gen/hall.jpg"]];
 const DI=[["img/1.jpg","35% 72%"],["img/1.jpg","20% 18%"],["img/3.jpg","75% 62%"],["img/3.jpg","18% 28%"]];
 const OI=['<path d="M3 21h18M5 21V8h14v13M9 8V4h6v4"/>','<path d="M12 3v4M8 21h8M6 11h12v4a6 6 0 01-12 0z"/>','<path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/>','<path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6"/>','<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>','<path d="M8 3v7a4 4 0 008 0V3M12 14v7M8 21h8"/>'];
 let L='ru';const $=s=>document.querySelector(s);const nm=(h,l)=>l=='ru'?h[2]:h[1];
